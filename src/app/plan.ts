@@ -58,6 +58,14 @@ export function changeLeistungsfach(plan: Plan, id: string) {
   tidyExams(plan)
 }
 
+/** In the setup: starts over while nothing else is chosen yet, later keeps all subjects and grades. */
+export function chooseLeistungsfach(data: StudentData | null, id: string): StudentData {
+  if (!data || data.plan.courses.every((c) => CORE.includes(c.subject) || c.subject === data.plan.leistungsfach)) return newStudent(id)
+  const next = structuredClone(data)
+  changeLeistungsfach(next.plan, id)
+  return next
+}
+
 export function toggleExemption(plan: Plan, term: number) {
   const exempt = (plan.sportExempt ??= [false, false, false, false])
   exempt[term] = !exempt[term]

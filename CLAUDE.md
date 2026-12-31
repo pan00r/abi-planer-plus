@@ -34,9 +34,14 @@ There is no linter.
 - Points are integers and averages are exact `Fraction`s. Do not use floating point for anything that gets rounded.
 - Exam results are on the ×4 scale (0–60). The Seminararbeit is 0–30 and counts as two results. W-Seminar and Seminararbeit are handled outside `plan.courses`, so `select40` picks 36 items plus these four.
 
-**`src/app/`** runs on `demo.ts`, with state in memory only. Still to build: storage on the device behind one interface (so sync can be added later), backup export/import, first-time setup, the Sport exemption setting and offline use.
+**`src/app/`** opens with the setup, the student's own data, the example (`demo.ts`, never saved) or, if the stored data cannot be read, a page that keeps it untouched.
 
-- `App.tsx` holds `StudentData` and the open cell. `pages/` has one file per page, `parts.tsx` the pieces they share.
+- `storage.ts` is the only place that knows where the data lives (`Store`, today localStorage). Sync would be another `Store`.
+- `backup.ts` is the one format for the device and for files. `parse` checks and copies every field. When `StudentData` changes, extend `parse`; when old data no longer fits, raise `VERSION` and convert it there.
+- `pages/Setup.tsx` is the first-time setup: Leistungsfach, Fächer, Abiturfächer, Zeugnisse. It keeps a draft, so it can be interrupted. `pages/plan-parts.tsx` holds the pickers it shares with the Fächer page, `plan.ts` the changes behind them.
+- `offline.ts` (repo root) writes `sw.js` at build time. The service worker runs only in the built app and needs HTTPS or localhost.
+
+- `App.tsx` chooses what to open, holds `StudentData` and the open cell. `pages/` has one file per page, `parts.tsx` the pieces they share.
 - Forecasts stay in the background. Pages show only entered results (`isEntered`); open ones are empty. Never show an assumed number as a result, and do not use the word "Prognose" in the interface.
 - `model.ts` turns a `Projection` into rows, status and grade for the pages. The grade is null unless `isPassed`.
 - `entry.ts` describes every grade form as `Slot`s, `EntryForm.tsx` draws them with one shared keypad. The form opens inside the page, under the subject.

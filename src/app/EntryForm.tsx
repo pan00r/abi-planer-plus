@@ -55,10 +55,13 @@ export function EntryForm({ m, cell }: { m: Model; cell: CellRef }) {
 }
 
 /** All fields share one pad: pick a field, tap the points. The next empty field is ready straight away. */
-function Fields({ groups }: { groups: SlotGroup[] }) {
+export function Fields({ groups, follow }: { groups: SlotGroup[]; follow?: boolean }) {
   const slots = groups.flatMap((g) => g.slots)
   const [key, setKey] = useState(() => (slots.find((s) => s.value === undefined) ?? slots[0])!.key)
   const slot = slots.find((s) => s.key === key) ?? slots[0]!
+  // In a long list the pad is pinned to the bottom, so the page can bring the next field into view.
+  const shown = useRef(key)
+  useEffect(() => { if (follow && shown.current !== key) document.querySelector('.slot[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest' }); shown.current = key }, [follow, key])
   const typed = useRef({ text: '', at: 0 })
   const pad = useRef<HTMLDivElement>(null)
   // A grade can change what stands above the form, a warning for example. The pad stays under the finger.

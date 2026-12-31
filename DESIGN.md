@@ -270,7 +270,8 @@ Components are printed and quiet: flat, nearly square, without shadows of their 
 - **Text button** (Fertig, Löschen): Ink Blue, 16px at 600, at least 44px high, no background. Built on the shadcn/ui ghost button.
 - **Disclosure** ("Wie wird das berechnet?"): like a text button at 18px, with a chevron that turns when open. Underlined on hover. The panel below unfolds in 220ms and closes in 160ms.
 - **Stepper button:** a 56px circle with a 1.5px Field Line outline and an Ink Blue icon. Disabled at 35% opacity. Holding it repeats the step.
-- There is no filled primary button. A new one needs a good reason.
+- **Primary button:** filled Ink Blue, 18px at 600, at least 48px high. Only for the one next step in the setup and for saving a backup, never beside the grades. While something is still open in the setup it is outlined.
+- **Chip:** a subject or half-year to pick, 44px high with a 1.5px Field Line outline, filled Printing Black when chosen.
 
 ### Result Cell
 

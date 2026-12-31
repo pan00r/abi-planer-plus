@@ -9,6 +9,8 @@ export function useTheme() {
   const toggle = (e: MouseEvent) => {
     const change = () => {
       root.classList.toggle('dark', !dark)
+      // The status bar takes the colour of the desk.
+      document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content = dark ? '#dfe4e2' : '#0e1110'
       flushSync(() => setDark(!dark))
     }
     // The whole page fades at once. Without support, or with the keyboard, it switches directly.

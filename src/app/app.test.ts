@@ -3,7 +3,7 @@ import { isPassed, project, TERMS, validateCourses, validatePlan, type StudentDa
 import { parse, serialize } from './backup'
 import { demo } from './demo'
 import { derive } from './model'
-import { addCourse, changeLeistungsfach, newStudent, removeCourse, toggleExemption, toggleTerm } from './plan'
+import { addCourse, changeLeistungsfach, chooseLeistungsfach, newStudent, removeCourse, toggleExemption, toggleTerm } from './plan'
 
 /** What a student taps in the first-time setup. */
 function setUp(): StudentData {
@@ -29,6 +29,10 @@ describe('first-time setup', () => {
       expect(plan.courses.filter((c) => c.subject === id)).toHaveLength(1)
       expect(plan.exams.map((e) => e.subject)).toContain(id)
     }
+  })
+  it('keeps the chosen subjects when the Leistungsfach changes', () => {
+    expect(chooseLeistungsfach(newStudent('englisch'), 'physik').plan.courses.map((c) => c.subject)).not.toContain('englisch')
+    expect(chooseLeistungsfach(setUp(), 'physik').plan.courses.map((c) => c.subject)).toEqual(expect.arrayContaining(['englisch', 'kunst', 'physik']))
   })
   it('shows a grade once every subject has one result', () => {
     const d = setUp()

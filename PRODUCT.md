@@ -34,16 +34,20 @@ Abi-Planer Plus projects the Abiturnote from the grades so far, shows which 40 h
 
 ## Capabilities and Constraints
 
-**Works today, with example data in memory**
+**Works today**
+
+- First-time setup in four steps, with an example to try first.
+- Everything is saved on the device. Backup as a file, restore, delete everything.
+- Installable, and works offline once the built app is hosted with HTTPS.
 
 - Noten: enter grades, see the Abiturnote so far and all conditions for admission and passing.
 - Einbringung: the 40 results that count, grouped by rule, and those that do not.
 - Ziel: points needed for a target grade, and how realistic it is against the average so far. That estimate comes from this app, not from the GSO.
-- Fächer: choose the five Abiturfächer and their exam form.
+- Fächer: choose the five Abiturfächer and their exam form, change subjects, half-years, Leistungsfach and Sport exemption.
 - "Wie wird das berechnet?" shows steps, formula and rules.
 - Light and dark mode.
 
-**Still to build:** storage on the device, backup export and import, first-time setup, the Sport exemption setting, offline use. Sync may follow later.
+**Maybe later:** sync.
 
 **Fixed constraints**
 

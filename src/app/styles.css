@@ -5,11 +5,11 @@ body { font-size: 18px; line-height: 1.45; min-height: 100dvh; padding-bottom: 4
 button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
 button:disabled { cursor: default; }
 ::selection { background: color-mix(in oklab, var(--primary) 24%, transparent); }
-:is(button.res, .slot, .pad button, .modes button, .top button, .touch, .more, .stepper button) { transition: transform 140ms var(--ease-out), background-color 140ms ease, color 140ms ease; }
-:is(button.res, .slot, .pad button, .modes button, .top button, .touch, .more, .stepper button):active:not(:disabled) { transform: scale(0.97); translate: none; }
+:is(button.res, .slot, .chip, .primary, .pad button, .modes button, .top button, .touch, .more, .stepper button) { transition: transform 140ms var(--ease-out), background-color 140ms ease, color 140ms ease; }
+:is(button.res, .slot, .chip, .primary, .pad button, .modes button, .top button, .touch, .more, .stepper button):active:not(:disabled) { transform: scale(0.97); translate: none; }
 /* Keys colour the moment the finger lands and fade when it lifts. The scale alone is too small to see under a finger. */
 :is(button.res, .slot, .pad button, .stepper button):active:not(:disabled, [aria-pressed='true'], [aria-expanded='true']) { background: color-mix(in oklab, var(--primary) 20%, var(--card)); transition-duration: 140ms, 0ms, 0ms; }
-:is(.res, .slot, .pad button, .top nav button, .brand, .more, .stepper button):focus-visible { outline: 3px solid var(--ring); outline-offset: 1px; }
+:is(.res, .slot, .chip, .pad button, .top nav button, .brand, .more, .stepper button):focus-visible { outline: 3px solid var(--ring); outline-offset: 1px; }
 
 /* Header */
 .top { max-width: 940px; margin-inline: auto; padding: calc(10px + env(safe-area-inset-top)) 20px 10px; display: flex; align-items: center; gap: 22px; }
@@ -19,7 +19,9 @@ button:disabled { cursor: default; }
 .top nav [aria-current] { color: var(--foreground); }
 /* Slides over from the previous page, see App.tsx. */
 .top nav [aria-current]::after { content: ''; position: absolute; inset: auto var(--pad) 7px; height: 2px; background: var(--foreground); transform-origin: left; }
-.top .theme { margin-left: auto; width: 44px; height: 44px; }
+.top .tools { display: flex; margin-left: auto; }
+.top .theme { width: 44px; height: 44px; }
+.top .theme[aria-current] { background: var(--card); }
 
 /* The page. Scroll position is corrected by hand when a form opens, see Noten.tsx. */
 .sheet { max-width: 900px; margin-inline: auto; padding: 36px 72px 56px; background: var(--card); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12), 0 18px 40px -24px rgb(0 0 0 / 0.35); overflow-anchor: none; }
@@ -101,6 +103,8 @@ section h2 small { font-size: 16px; font-weight: 400; color: var(--muted-foregro
 .modes:has(button:nth-of-type(3)) { --options: 3; }
 .modes:has(button:nth-of-type(2)[aria-pressed='true']) { --chosen: 1; }
 .modes:has(button:nth-of-type(3)[aria-pressed='true']) { --chosen: 2; }
+.modes:has(button:nth-of-type(4)) { --options: 4; }
+.modes:has(button:nth-of-type(4)[aria-pressed='true']) { --chosen: 3; }
 .modes:has(:focus-visible)::before { transition: none; }
 .entry .modes { background: var(--card); }
 
@@ -144,6 +148,45 @@ section h2 small { font-size: 16px; font-weight: 400; color: var(--muted-foregro
 .goal h2 b { font-size: 44px; line-height: 1.1; font-weight: 600; }
 .goal h2 em { color: var(--destructive); }
 
+/* Choosing subjects */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 0 6px; }
+.chip { min-height: 44px; padding: 0 14px; border: 1.5px solid var(--input); border-radius: var(--radius); background: var(--card); font-size: 17px; line-height: 1.2; text-align: left; }
+.chip[aria-pressed='true'] { border-color: var(--foreground); background: var(--foreground); color: var(--card); }
+.chip:disabled { opacity: 0.6; }
+.terms { display: grid; grid-template-columns: repeat(4, 60px); gap: 6px; }
+.terms .chip { padding: 0; text-align: center; font-variant-numeric: lining-nums tabular-nums; }
+
+/* Setup and settings */
+.primary { min-height: 48px; padding-inline: 24px; font-size: 18px; font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: 14px; }
+.actions > .touch:first-child { margin-left: -12px; }
+.danger { color: var(--destructive); }
+.missing { color: var(--destructive); font-weight: 600; text-wrap: pretty; }
+.todo { font-size: 16px; text-wrap: pretty; }
+.confirm { margin-top: 14px; padding: 14px 18px 8px; background: var(--muted); }
+.confirm .actions { padding-top: 4px; }
+.banner { display: flex; align-items: center; justify-content: space-between; gap: 4px 16px; margin: -16px 0 20px; padding: 6px 4px 6px 16px; background: var(--muted); }
+.setup .title h1 { font-size: 32px; line-height: 1.25; }
+.setup .title .sum { margin-top: 6px; }
+.setup .title .sum + .hint { margin-top: 6px; }
+.welcome .title { padding-block: 12px 32px; }
+.welcome .title h1 { font-size: 52px; line-height: 1.15; }
+.welcome .title .sum { font-size: 21px; }
+.welcome .primary { margin: 24px 0 14px; }
+.promises { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 40px; padding: 24px 0 8px; }
+.promises b { display: block; }
+.docked.steps-nav { padding-top: 10px; padding-bottom: max(12px, env(safe-area-inset-bottom)); transition: none; }
+/* Here the pad is what stays at the bottom. */
+.steps-nav[data-loose] { position: static; }
+.steps-nav .actions { justify-content: space-between; padding-top: 0; }
+/* One line per subject, so a printed Zeugnis can be copied from top to bottom. */
+.reports .slot-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px 20px; padding: 12px 0 14px; }
+.reports .slot-groups > div { display: flex; align-items: center; gap: 10px; }
+.reports .slot-groups .hint { order: 1; line-height: 1.2; color: var(--foreground); }
+.reports .slots { padding: 0; }
+.reports .slot { scroll-margin: 24px 0 240px; }
+.reports .pad { position: sticky; bottom: 0; z-index: 2; padding: 5px; background: var(--muted); }
+
 /* Fächer */
 .choice { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; min-height: 56px; }
 .choice > span:last-child { color: var(--muted-foreground); font-size: 16px; }
@@ -176,6 +219,15 @@ section h2 small { font-size: 16px; font-weight: 400; color: var(--muted-foregro
   .goal h2 { display: grid; }
   .goal .leader::after { display: none; }
   .docked { margin-inline: -16px; padding-inline: 16px; }
+  .banner { display: block; margin-top: -8px; padding-block: 10px 2px; }
+  .banner .touch { margin-left: -12px; }
+  .promises { grid-template-columns: 1fr; gap: 14px; }
+  .welcome .title h1 { font-size: 40px; }
+  .setup .title h1 { font-size: 27px; }
+  .welcome .title .sum { font-size: 19px; }
+  .terms { grid-template-columns: repeat(4, 1fr); }
+  .reports .slot-groups { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px 10px; }
+  .reports .slot-groups .hint { font-size: 15px; min-width: 0; overflow-wrap: break-word; hyphens: auto; }
 }
 @media (max-width: 599px) {
   .top { flex-wrap: wrap; gap: 0 8px; padding-inline: 16px; }
@@ -193,7 +245,7 @@ section h2 small { font-size: 16px; font-weight: 400; color: var(--muted-foregro
 @media (hover: hover) and (pointer: fine) {
   .top nav button:hover, .modes button:not([aria-pressed='true'], :disabled):hover { color: var(--foreground); }
   .more:hover { text-decoration: underline 1px; text-underline-offset: 4px; }
-  :is(button.res, .pad button, .slot, .stepper button:not(:disabled)):not([aria-pressed='true'], [aria-expanded='true'], :active):hover { background: color-mix(in oklab, var(--foreground) 8%, var(--card)); }
+  :is(button.res, .pad button, .slot, .chip:not(:disabled), .stepper button:not(:disabled)):not([aria-pressed='true'], [aria-expanded='true'], :active):hover { background: color-mix(in oklab, var(--foreground) 8%, var(--card)); }
 }
 /* "Increase contrast" in the system settings: grey text and hairlines move towards the ink. */
 @media (prefers-contrast: more) {
@@ -201,7 +253,7 @@ section h2 small { font-size: 16px; font-weight: 400; color: var(--muted-foregro
 }
 /* Reduced motion keeps the fades and drops the movement. */
 @media (prefers-reduced-motion: reduce) {
-  :is(button.res, .slot, .pad button, .modes button, .top button, .touch, .more, .stepper button):active:not(:disabled) { transform: none; opacity: 0.6; }
+  :is(button.res, .slot, .chip, .primary, .pad button, .modes button, .top button, .touch, .more, .stepper button):active:not(:disabled) { transform: none; opacity: 0.6; }
   :is(.entry, .panel, .docked, .verdict .marker) { transition-property: opacity; }
   .modes::before { transition: none; }
   .verdict [data-mood='jubel'] { animation: none; }
