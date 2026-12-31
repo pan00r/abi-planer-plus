@@ -12,18 +12,25 @@ export function allowedForms(id: string, leistungsfach: string): ExamForm[] {
   return subject(id).examForms
 }
 
-/** Checks the course programme and the choice of Abitur subjects. An empty list means valid. */
-export function validatePlan(plan: Plan, programme = variants(plan)): Problem[] {
+/** Checks the course programme only, without the choice of Abitur subjects. */
+export function validateCourses(plan: Plan, programme = variants(plan)): Problem[] {
   const problems: Problem[] = []
   const add = (text: string, ...ruleIds: string[]) => problems.push({ text, ruleIds })
   const name = (id: string) => subject(id).name
   const lf = plan.leistungsfach
-  const course = (id: string) => plan.courses.find((c) => c.subject === id)
-
   if (!subject(lf).canBeLeistungsfach) add(`${name(lf)} kann kein Leistungsfach sein.`, 'B5')
-  if (!course(lf)?.terms.every(Boolean)) add(`Dein Leistungsfach ${name(lf)} muss in allen vier Halbjahren belegt sein.`, 'B5')
-  const { variants: vs, problems: courseProblems } = programme
-  problems.push(...courseProblems)
+  if (!plan.courses.find((c) => c.subject === lf)?.terms.every(Boolean)) add(`Dein Leistungsfach ${name(lf)} muss in allen vier Halbjahren belegt sein.`, 'B5')
+  return [...problems, ...programme.problems]
+}
+
+/** Checks the course programme and the choice of Abitur subjects. An empty list means valid. */
+export function validatePlan(plan: Plan, programme = variants(plan)): Problem[] {
+  const problems = validateCourses(plan, programme)
+  const add = (text: string, ...ruleIds: string[]) => problems.push({ text, ruleIds })
+  const name = (id: string) => subject(id).name
+  const lf = plan.leistungsfach
+  const course = (id: string) => plan.courses.find((c) => c.subject === id)
+  const { variants: vs } = programme
 
   const ids = plan.exams.map((e) => e.subject)
   if (ids.length !== 5 || new Set(ids).size !== 5) {

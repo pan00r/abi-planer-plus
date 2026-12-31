@@ -83,7 +83,7 @@ function rowsOf(data: StudentData, p: Projection, now: number): Row[] {
     return {
       id: c.subject, name, exam, leistungsfach: c.subject === data.plan.leistungsfach,
       cells: [
-        ...TERMS.map((t) => c.terms[t]
+        ...TERMS.map((t) => c.terms[t] && !(c.subject === 'sport' && data.plan.sportExempt?.[t])
           ? cell({ subject: c.subject, col: t }, t, TERM_NAMES[t], p.values[c.subject]?.[t], { why: why.get(`${c.subject}:${t}`) })
           : null),
         exam ? cell({ subject: c.subject, col: 'exam' }, 4, 'Abitur', p.exams[c.subject]) : null,

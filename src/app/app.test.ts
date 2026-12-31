@@ -1,0 +1,90 @@
+import { describe, expect, it } from 'vitest'
+import { isPassed, project, TERMS, validateCourses, validatePlan, type StudentData } from '@/rules'
+import { parse, serialize } from './backup'
+import { demo } from './demo'
+import { derive } from './model'
+import { addCourse, changeLeistungsfach, newStudent, removeCourse, toggleExemption, toggleTerm } from './plan'
+
+/** What a student taps in the first-time setup. */
+function setUp(): StudentData {
+  const d = newStudent('englisch')
+  for (const id of ['religion-kath', 'kunst', 'biologie', 'physik', 'pug', 'geographie']) addCourse(d.plan, id)
+  d.plan.exams.push({ subject: 'biologie', form: 'oral' }, { subject: 'pug', form: 'oral' })
+  return d
+}
+
+describe('first-time setup', () => {
+  it('leads to a valid plan with the usual lengths', () => {
+    const { plan } = setUp()
+    expect(validatePlan(plan)).toEqual([])
+    expect(plan.courses.find((c) => c.subject === 'geographie')!.terms).toEqual([true, true, false, false])
+  })
+  it('names what is missing while subjects are being chosen', () => {
+    expect(validateCourses(newStudent('englisch').plan).length).toBeGreaterThan(0)
+    expect(validateCourses(setUp().plan)).toEqual([])
+  })
+  it('works for every Leistungsfach', () => {
+    for (const id of ['geschichte', 'sport', 'musik', 'ethik', 'pug', 'latein']) {
+      const { plan } = newStudent(id)
+      expect(plan.courses.filter((c) => c.subject === id)).toHaveLength(1)
+      expect(plan.exams.map((e) => e.subject)).toContain(id)
+    }
+  })
+  it('shows a grade once every subject has one result', () => {
+    const d = setUp()
+    expect(derive(d)).toMatchObject({ grade: null, status: { kind: 'offen' } })
+    for (const id of [...d.plan.courses.map((c) => c.subject), 'w-seminar']) d.entries[id] = { 0: { report: 10 } }
+    expect(isPassed(project(d))).toBe(true)
+    expect(derive(d).grade).not.toBeNull()
+  })
+})
+
+describe('changing subjects', () => {
+  it('keeps one religion', () => {
+    const { plan } = setUp()
+    addCourse(plan, 'ethik')
+    expect(plan.courses.map((c) => c.subject)).not.toContain('religion-kath')
+  })
+  it('drops exams that are not possible any more', () => {
+    const { plan } = setUp()
+    toggleTerm(plan, 'biologie', 3)
+    expect(plan.exams.map((e) => e.subject)).not.toContain('biologie')
+    removeCourse(plan, 'pug')
+    expect(plan.exams).toHaveLength(3)
+  })
+  it('moves the exam to the new Leistungsfach', () => {
+    const { plan } = setUp()
+    changeLeistungsfach(plan, 'physik')
+    expect(plan.exams.map((e) => e.subject)).toEqual(['deutsch', 'mathematik', 'physik', 'biologie', 'pug'])
+  })
+  it('leaves exempted Sport half-years empty', () => {
+    const d = setUp()
+    for (const t of TERMS) toggleExemption(d.plan, t)
+    expect(validatePlan(d.plan)).toEqual([])
+    expect(derive(d).otherRows.find((r) => r.id === 'sport')!.cells).toEqual([null, null, null, null, null])
+    for (const t of TERMS) toggleExemption(d.plan, t)
+    expect(d.plan.sportExempt).toBeUndefined()
+  })
+})
+
+describe('backup', () => {
+  const full: StudentData = {
+    ...structuredClone(demo),
+    seminar: { paper: 12, talk: 9 }, expected: { musik: 11 },
+    exams: { deutsch: { result: { main: 9, additional: 11 } } },
+  }
+  full.plan.sportExempt = [true, false, false, false]
+  it('returns exactly what was saved', () => {
+    expect(parse(serialize(full)).data).toEqual(JSON.parse(JSON.stringify(full)))
+  })
+  it.each([
+    ['no JSON', 'hallo'], ['another file', '{"a":1}'], ['null', 'null'],
+    ['a newer version', serialize(full).replace('"version":1', '"version":2')],
+    ['16 points', serialize(full).replace('"main":9', '"main":16')],
+    ['an unknown subject', serialize(full).replaceAll('"musik"', '"zaubern"')],
+    ['missing parts', serialize({} as StudentData)],
+  ])('refuses %s', (_, text) => { expect(() => parse(text)).toThrow(/Sicherung/) })
+  it('drops what it does not know', () => {
+    expect(parse(serialize({ ...full, extra: 1 } as StudentData)).data).not.toHaveProperty('extra')
+  })
+})
