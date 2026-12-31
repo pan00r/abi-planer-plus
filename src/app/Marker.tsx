@@ -15,7 +15,7 @@ const ARMS: Record<Mood, string> = {
 /** The Textmarker. In the logo it stays small and calm, moods are for moments that matter. */
 export function Marker({ mood = 'ruhig', size = 96 }: { mood?: Mood; size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 120 140" aria-hidden="true" className="marker-figure">
+    <svg width={size} height={size} viewBox="0 0 120 140" aria-hidden="true" className="marker">
       <path d="M14 131c22-3 60 2 92-2" stroke="var(--marker)" strokeWidth="13" strokeLinecap="round" fill="none" />
       <g transform="rotate(5 60 70)">
         <path d="M49 108h22l-3 17-15 5z" {...ink} style={{ fill: 'var(--marker)' }} />
@@ -23,7 +23,7 @@ export function Marker({ mood = 'ruhig', size = 96 }: { mood?: Mood; size?: numb
         <rect x="33" y="12" width="54" height="82" rx="15" {...ink} style={{ fill: 'var(--marker)' }} />
         <path d="M34 32h52" {...ink} />
         <path d="M43 22h9" {...ink} stroke="#fff" />
-        <path d={ARMS[mood]} {...ink} />
+        <path d={ARMS[mood]} {...ink} stroke="currentColor" />
         {FACE[mood]}
       </g>
     </svg>

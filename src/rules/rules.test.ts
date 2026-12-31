@@ -252,6 +252,24 @@ describe('projection and target', () => {
     expect(target(d, 20)).toMatchObject({ targetPoints: 643, missing: 43, everywhere: { level: 11 }, examsOnly: { level: 13, pointsNeeded: 243 } })
     expect(target(d, 10)!.examsOnly.level).toBeNull()
   })
+  it('the outlook compares the needed level with the average so far', () => {
+    const d = flat(plan1, 10)
+    for (const x of plan1.courses) d.entries[x.subject] = { 0: { report: 10 }, 1: { report: 10 } }
+    expect(target(d, 23)).toMatchObject({ outlook: 'geschafft', average: '10' })
+    const seen = Array.from({ length: 13 }, (_, i) => target(d, 22 - i)!)
+    for (const r of seen) {
+      const { level } = r.everywhere
+      expect(r.outlook).toBe(level === null ? 'unmoeglich' : level <= 11 ? 'realistisch' : level <= 13 ? 'ehrgeizig' : 'unrealistisch')
+    }
+    expect(new Set(seen.map((r) => r.outlook)).size).toBe(4)
+  })
+  it('a half-year without its Schulaufgabe is provisional and stays open', () => {
+    const d = flat(plan1, 10)
+    const before = target(d, 20)!.everywhere.openTerms
+    d.entries.deutsch = { 0: { grades: { klein: [{ points: 12, weight: 1 }] } } }
+    expect(project(d).values.deutsch![0]).toMatchObject({ points: 12, kind: 'vorlaeufig' })
+    expect(target(d, 20)!.everywhere.openTerms).toBe(before)
+  })
 })
 
 it('every rule used in the code is documented in RULES.md', () => {

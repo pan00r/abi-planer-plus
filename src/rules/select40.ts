@@ -32,7 +32,7 @@ const freeCap = (id: string, examIds: Set<string>) => {
 }
 
 /** Picks the best valid 40 results, or returns null when the combination itself is invalid. */
-export function select40(plan: Plan, items: Item[], seminar: SeminarPoints): Selection | null {
+export function select40(plan: Plan, items: Item[], seminar: SeminarPoints, readings = variants(plan).variants): Selection | null {
   const examIds = new Set(plan.exams.map((e) => e.subject))
   const order = new Map(plan.courses.map((c, i) => [c.subject, i]))
   const sorted = [...items].sort((a, b) =>
@@ -45,7 +45,7 @@ export function select40(plan: Plan, items: Item[], seminar: SeminarPoints): Sel
   const seminarFive = seminar.terms.filter((p) => p >= 5).length + (seminar.paper >= 9 ? 2 : 0)
 
   let best: { selection: Selection; score: number[] } | null = null
-  for (const v of variants(plan).variants) {
+  for (const v of readings) {
     const options: (string | null)[] = v.mandatoryCount === 41 ? v.optionSubjects : v.mandatoryCount <= 40 ? [null, ...v.optionSubjects] : []
     for (const option of options) {
       const problems: Problem[] = []

@@ -1,4 +1,4 @@
-import { halfYearKind, hasPracticalPart, TERM_NAMES, type Explanation, type HalfYearGrades, type SmallGrade, type Term, type TermEntry } from '@/rules'
+import { halfYearKind, hasPracticalPart, isEntered, TERM_NAMES, type Explanation, type HalfYearGrades, type SmallGrade, type Term, type TermEntry } from '@/rules'
 import { nameOf, type CellRef, type Model } from './model'
 
 export interface Slot { key: string; label: string; value?: number; set: (p: number | undefined) => void; weight?: number; setWeight?: (w: number) => void; add?: boolean }
@@ -49,13 +49,12 @@ function termEntry(id: string, term: Term, { data, p, update }: Source): EntryMo
   const value = p.values[id]?.[term]
   return {
     title: `${nameOf(id)} ${TERM_NAMES[term]}`,
-    initialMode: entry?.report !== undefined ? 'report' : entry?.forecast !== undefined ? 'forecast' : 'grades',
+    initialMode: entry?.report !== undefined ? 'report' : 'grades',
     modes: [
       { id: 'grades', label: 'Einzelnoten', groups, note: entry?.report !== undefined ? `Im Zeugnis stehen ${entry.report} Punkte. Die zählen, nicht die Einzelnoten.` : undefined },
       { id: 'report', label: 'Zeugnis', groups: [field('Punkte im Zeugnis', 'report', entry?.report, (v) => change((e) => { e.report = v }))] },
-      { id: 'forecast', label: 'Prognose', groups: [field('Deine Prognose', 'forecast', entry?.forecast, (v) => change((e) => { e.forecast = v }))] },
     ],
-    result: value && { label: 'Halbjahresleistung', points: value.points, suffix: value.kind === 'prognose' ? 'Punkte (Prognose)' : 'Punkte', explanation: value.explanation },
+    result: value && isEntered(value) ? { label: 'Halbjahresleistung', points: value.points, suffix: value.kind === 'vorlaeufig' ? 'Punkte, vorläufig' : 'Punkte', explanation: value.explanation } : undefined,
   }
 }
 
@@ -68,16 +67,15 @@ function examEntry(id: string, { data, p, update }: Source): EntryModel {
   const value = p.exams[id]
   return {
     title: `${nameOf(id)} Abiturprüfung`,
-    initialMode: x?.result ? 'result' : 'forecast',
+    initialMode: 'result',
     modes: [
-      { id: 'forecast', label: 'Schätzung', groups: [field('Deine Schätzung', 'forecast', x?.forecast, (v) => change((e) => { e.forecast = v }))] },
-      { id: 'result', label: 'Echtes Ergebnis', groups: [
+      { id: 'result', label: 'Ergebnis', groups: [
         field(practical ? 'Theorie' : 'Ergebnis', 'main', x?.result?.main, (v) => change((e) => { e.result = v === undefined ? undefined : { ...e.result, main: v } })),
         ...(x?.result && practical ? [part('Praxis', 'practical')] : []),
         ...(x?.result && written ? [part('Mündliche Zusatzprüfung', 'additional')] : []),
       ] },
     ],
-    result: value && { label: 'Zählt vierfach', points: value.result, suffix: 'von 60', explanation: value.explanation },
+    result: value && isEntered(value) ? { label: 'Zählt vierfach', points: value.result, suffix: 'von 60', explanation: value.explanation } : undefined,
   }
 }
 
@@ -87,6 +85,6 @@ function seminarEntry({ data, p, update }: Source): EntryModel {
   return {
     title: 'Seminararbeit', initialMode: 'parts',
     modes: [{ id: 'parts', label: 'Ergebnisse', groups: [part('Abgelieferte Arbeit', 'paper'), part('Prüfungsgespräch', 'talk')] }],
-    result: value ? { label: 'Gesamtleistung', points: value.points, suffix: value.kind === 'prognose' ? 'von 30 (Prognose)' : 'von 30', explanation: value.explanation } : undefined,
+    result: value && isEntered(value) ? { label: 'Gesamtleistung', points: value.points, suffix: 'von 30', explanation: value.explanation } : undefined,
   }
 }

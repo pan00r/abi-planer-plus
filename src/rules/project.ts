@@ -3,13 +3,21 @@ import { examResult, passingChecks, type Check, type ExamInput } from './exams'
 import { frac, mean, show } from './fraction'
 import { explainGrade, gradeTenths } from './grade'
 import { halfYearResult, roundPoints, seminarResult, type HalfYearGrades } from './halfYear'
+import { variants } from './requirements'
 import { select40, type Selection, type SeminarPoints } from './select40'
 import { subject } from './subjects'
 import { TERMS, TERM_NAMES, type Explanation, type Item, type Plan, type Problem, type Term } from './types'
 import { validatePlan } from './validate'
 
-/** zeugnis: from the report. berechnet: from single grades. prognose: not final yet. */
-export type ValueKind = 'zeugnis' | 'berechnet' | 'prognose'
+/**
+ * zeugnis: from the report. berechnet: from single grades. vorlaeufig: from single grades, a required part is missing.
+ * prognose: assumed from the average so far. The pages never show it as a result.
+ */
+export type ValueKind = 'zeugnis' | 'berechnet' | 'vorlaeufig' | 'prognose'
+/** The student entered something for it. */
+export const isEntered = (v?: { kind: ValueKind } | null) => v != null && v.kind !== 'prognose'
+/** It can still change. */
+export const isOpen = (v: { kind: ValueKind }) => v.kind === 'prognose' || v.kind === 'vorlaeufig'
 export interface TermEntry {
   report?: number
   grades?: HalfYearGrades
@@ -66,11 +74,11 @@ function termValues(data: StudentData, id: string, terms: Term[]): Partial<Recor
       out[t] = { points: e.report, kind: 'zeugnis', explanation: direct(`${nameOf(id)} ${TERM_NAMES[t]}`, e.report, 'Aus deinem Zeugnis') }
     } else if (e?.grades) {
       const r = halfYearResult(id, t, lf, e.grades)
-      if (r) out[t] = { points: r.points, kind: r.complete ? 'berechnet' : 'prognose', explanation: r.explanation }
+      if (r) out[t] = { points: r.points, kind: r.complete ? 'berechnet' : 'vorlaeufig', explanation: r.explanation }
     }
     if (out[t]) known.push({ term: t, points: out[t]!.points })
     // A manual forecast replaces a provisional value, never a final one.
-    if (e?.forecast !== undefined && (!out[t] || out[t]!.kind === 'prognose'))
+    if (e?.forecast !== undefined && (!out[t] || isOpen(out[t]!)))
       out[t] = { points: e.forecast, kind: 'prognose', explanation: direct(`${nameOf(id)} ${TERM_NAMES[t]}`, e.forecast, 'Deine Prognose') }
   }
   for (const t of terms) {
@@ -154,7 +162,8 @@ export function project(data: StudentData): Projection {
     }
   }
 
-  const problems = validatePlan(plan)
+  const programme = variants(plan)
+  const problems = validatePlan(plan, programme)
   const empty: Projection = {
     problems, needsEstimate, values, seminarPaper, selection: null, exams, blockI: null, blockII: null,
     total: null, grade: null, gradeExplanation: null, admission: [], passing: [],
@@ -162,7 +171,7 @@ export function project(data: StudentData): Projection {
   if (problems.length || needsEstimate.length || !seminarPaper) return empty
 
   const seminar: SeminarPoints = { terms: [w[0]!.points, w[1]!.points], paper: seminarPaper.points }
-  const selection = select40(plan, items, seminar)
+  const selection = select40(plan, items, seminar, programme.variants)
   if (!selection) return empty
   const results = Object.fromEntries(Object.entries(exams).map(([id, e]) => [id, e.result]))
   const blockI = selection.total

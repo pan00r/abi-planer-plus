@@ -27,24 +27,31 @@ There is no linter.
 **`src/rules/`** is plain TypeScript without React. The UI imports it only through `index.ts` and contains no rule logic of its own.
 
 - `project(data: StudentData): Projection` in `project.ts` is the entry point. It resolves each value, validates the plan, selects the 40 results and runs the admission and passing checks. Everything is derived again from `StudentData` on each change; nothing calculated is stored.
-- Values have a `kind`: `zeugnis`, `berechnet` or `prognose`. A report result beats single grades. A manual forecast replaces only values that are not final. A subject with no data goes into `needsEstimate` instead of getting an invented number.
+- Values have a `kind`: `zeugnis`, `berechnet`, `vorlaeufig` (single grades, a required part is missing) or `prognose` (assumed from the average so far). A report result beats single grades. A `forecast` in the data replaces only values that are not final; `target.ts` uses it, the pages do not offer it. A subject with no data goes into `needsEstimate` instead of getting an invented number.
 - `requirements.ts` turns a plan into `Variant`s. A student who takes more than required (two languages and two sciences, for example) can meet the obligations in several ways. `select40.ts` tries every variant with every allowed use of the Optionsregel and prefers, in order: no shortfall, admission met, highest total.
-- `target.ts` answers "what do I need" by re-running `project` with every open value set to 0–15.
+- `target.ts` answers "what do I need" by re-running `project` with every open value set to 0–15. Its `outlook` says how realistic the target is against the average so far. That is an estimate of this app, not a GSO rule.
 - Calculations return an `Explanation` (steps, formula, rule IDs) along with the number. "Wie wird das berechnet?" displays that object, so new calculations must produce one too.
 - Points are integers and averages are exact `Fraction`s. Do not use floating point for anything that gets rounded.
 - Exam results are on the ×4 scale (0–60). The Seminararbeit is 0–30 and counts as two results. W-Seminar and Seminararbeit are handled outside `plan.courses`, so `select40` picks 36 items plus these four.
 
-**`src/app/`** is currently a clickable design prototype running on `demo.ts`, with state in memory only. Still to build: storage on the device behind one interface (so sync can be added later), backup export/import, first-time setup, the Sport exemption setting and offline use.
+**`src/app/`** runs on `demo.ts`, with state in memory only. Still to build: storage on the device behind one interface (so sync can be added later), backup export/import, first-time setup, the Sport exemption setting and offline use.
 
-- `App.tsx` holds `StudentData` and the side panel state. Below 1000 px the panel becomes a bottom sheet.
-- `EntryPanel.tsx` uses one shared keypad for all grade fields, described as `Slot`s.
+- `App.tsx` holds `StudentData` and the open cell. `pages/` has one file per page, `parts.tsx` the pieces they share.
+- Forecasts stay in the background. Pages show only entered results (`isEntered`); open ones are empty. Never show an assumed number as a result, and do not use the word "Prognose" in the interface.
+- `model.ts` turns a `Projection` into rows, status and grade for the pages. The grade is null unless `isPassed`.
+- `entry.ts` describes every grade form as `Slot`s, `EntryForm.tsx` draws them with one shared keypad. The form opens inside the page, under the subject.
+- `theme.ts` switches light and dark. `index.html` sets the class before the first paint.
 
 ## Design
 
+The app looks like a printed Zeugnis: one sheet of paper, STIX Two Text, dotted leaders, double rules.
+
 - Main device is the 11" iPad, then 13" iPad and Windows laptops. Phones must work.
-- Colour carries meaning only: highlighter yellow means a result counts, pale with a dashed underline means forecast, red means warning. Ink blue marks selection and actions.
+- Type carries meaning: bold is complete, light still lacks grades, struck through does not count (Einbringung only). On the Noten page the current half-year is the one tinted column; a blue plus marks a result that is due, a grey dash one that comes later. Red means warning, ink blue marks selection and actions.
+- The Textmarker mascot (`Marker.tsx`) appears in the logo and at key moments only: empty, warning, and on the Ziel page, where it says whether the target is realistic.
 - If admission or passing fails, show no Abiturnote and say why.
-- Touch targets are at least 44 px. Light and dark mode are both supported through the CSS variables in `styles.css`.
+- Things you tap must not move while you tap them. The entry form unfolds once per subject; grade entry itself has press feedback only. Nothing opened with the keyboard animates.
+- Touch targets are at least 44 px. Colours for light and dark are tokens in `src/index.css`, layout is in `src/app/styles.css`. Base components are shadcn/ui.
 
 ## Out of scope for v1
 
