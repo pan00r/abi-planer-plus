@@ -1,5 +1,5 @@
 import { MinusIcon, PlusIcon } from 'lucide-react'
-import { useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { formatGrade, target, type Outlook, type TargetResult } from '@/rules'
 import { Marker, type Mood } from '../Marker'
 import type { Model } from '../model'
@@ -39,12 +39,13 @@ export function Ziel({ m }: { m: Model }) {
     <div className="title">
       <h1>Was brauchst du für diese Note?</h1>
       <div className="stepper">
-        <button aria-label="Bessere Note" disabled={goal <= BEST} onClick={() => setGoal(goal - 1)}><MinusIcon /></button>
+        <Step label="Bessere Note" disabled={goal <= BEST} step={() => setGoal((g) => Math.max(BEST, g - 1))}><MinusIcon /></Step>
         <output className="figure">{formatGrade(goal)}</output>
-        <button aria-label="Schlechtere Note" disabled={goal >= WORST} onClick={() => setGoal(goal + 1)}><PlusIcon /></button>
+        <Step label="Schlechtere Note" disabled={goal >= WORST} step={() => setGoal((g) => Math.min(WORST, g + 1))}><PlusIcon /></Step>
       </div>
+      {m.grade !== null && <p className="hint">Stand jetzt: {formatGrade(m.grade)}</p>}
       <div className="verdict" role="status">
-        <Marker key={r.outlook} mood={verdict.mood} size={104} />
+        <Marker key={verdict.mood} mood={verdict.mood} size={104} />
         <div><b>{verdict.title}</b><p>{reason(r)}</p></div>
       </div>
     </div>
@@ -62,6 +63,36 @@ export function Ziel({ m }: { m: Model }) {
     )}
     <Explain e={r.explanation} />
   </>
+}
+
+/** One tap is one step. Holding it down runs through the grades until you let go or the end is reached. */
+function Step({ label, disabled, step, children }: { label: string; disabled: boolean; step: () => void; children: ReactNode }) {
+  const [held, setHeld] = useState(false)
+  const repeated = useRef(false)
+  useEffect(() => {
+    if (!held || disabled) return
+    let timer = setTimeout(function again() {
+      repeated.current = true
+      step()
+      timer = setTimeout(again, 110)
+    }, repeated.current ? 110 : 400)
+    const release = () => setHeld(false)
+    window.addEventListener('pointerup', release)
+    window.addEventListener('pointercancel', release)
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener('pointerup', release)
+      window.removeEventListener('pointercancel', release)
+    }
+  // `step` only uses the state setter, so the first one stays valid.
+  }, [held, disabled])
+  return (
+    <button aria-label={label} disabled={disabled} onContextMenu={(e) => e.preventDefault()}
+      onPointerDown={(e) => { repeated.current = false; if (e.button === 0) setHeld(true) }} onPointerLeave={() => setHeld(false)}
+      onClick={(e) => { if (e.detail === 0 || !repeated.current) step() }}>
+      {children}
+    </button>
+  )
 }
 
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`

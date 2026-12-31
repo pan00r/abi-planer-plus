@@ -1,3 +1,10 @@
 node_modules
 dist
 .DS_Store
+
+# local tooling and settings
+.claude/settings.local.json
+.claude/skills/impeccable/
+.claude/agents/impeccable-*
+.impeccable/live/
+.env*

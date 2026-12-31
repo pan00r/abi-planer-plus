@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { Button } from '@/components/ui/button'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { formatGrade } from '@/rules'
 import { entryModel, type Slot, type SlotGroup } from './entry'
 import { keyOf, same, type CellRef, type Model } from './model'
 import { Explain } from './parts'
@@ -40,7 +42,11 @@ export function EntryForm({ m, cell }: { m: Model; cell: CellRef }) {
       <Fields key={mode.id} groups={mode.groups} />
       {mode.note && <p className="hint">{mode.note}</p>}
       {model.result && <div className="entry-result">
-        <p>{model.result.label} <b>{model.result.points}</b> {model.result.suffix}</p>
+        <div className="entry-sums">
+          <p>{model.result.label} <b>{model.result.points}</b> {model.result.suffix}</p>
+          {/* The big grade is scrolled away by now, but it is what every entry is about. */}
+          {m.grade !== null && <p>Abiturnote jetzt <b>{formatGrade(m.grade)}</b></p>}
+        </div>
         {why && <p className="hint">Zählt nicht. {why}</p>}
         <Explain e={model.result.explanation} />
       </div>}
@@ -54,6 +60,16 @@ function Fields({ groups }: { groups: SlotGroup[] }) {
   const [key, setKey] = useState(() => (slots.find((s) => s.value === undefined) ?? slots[0])!.key)
   const slot = slots.find((s) => s.key === key) ?? slots[0]!
   const typed = useRef({ text: '', at: 0 })
+  const pad = useRef<HTMLDivElement>(null)
+  // A grade can change what stands above the form, a warning for example. The pad stays under the finger.
+  const hold = (change: () => void) => {
+    // Scrolling cannot make up for a title block that gets shorter near the top, so it keeps its height until the form closes.
+    const title = pad.current!.closest('.page')?.querySelector<HTMLElement>('.title')
+    if (title) title.style.minHeight = `${title.offsetHeight}px`
+    const before = pad.current!.getBoundingClientRect().top
+    flushSync(change)
+    window.scrollBy(0, pad.current!.getBoundingClientRect().top - before)
+  }
   const next = () => {
     if (slot.add) return setKey(slot.key.replace(/\d+$/, (n) => String(Number(n) + 1)))
     const free = slots.slice(slots.indexOf(slot) + 1).find((s) => s.value === undefined)
@@ -62,14 +78,14 @@ function Fields({ groups }: { groups: SlotGroup[] }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey || isField(e.target)) return
-      if (e.key === 'Backspace') return slot.set(undefined)
+      if (e.key === 'Backspace') return hold(() => slot.set(undefined))
       if (!/^\d$/.test(e.key)) return
       // "1" followed quickly by a second digit means 10 to 15.
       const { text, at } = typed.current
       const joined = Date.now() - at < 900 ? text + e.key : e.key
       const value = Number(joined) <= 15 ? joined : e.key
       typed.current = { text: value, at: Date.now() }
-      slot.set(Number(value))
+      hold(() => slot.set(Number(value)))
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -80,15 +96,15 @@ function Fields({ groups }: { groups: SlotGroup[] }) {
         <div className="slots">{g.slots.map((s) => <SlotButton key={s.key} slot={s} group={g.label} active={s.key === slot.key} pick={() => setKey(s.key)} />)}</div>
       </div>
     ))}</div>
-    <div className="pad" role="group" aria-label={`Punkte für ${slot.label}`}>
-      {POINTS.map((n) => <button key={n} aria-pressed={slot.value === n} onClick={() => { slot.set(n); next() }}>{n}</button>)}
+    <div ref={pad} className="pad" role="group" aria-label={`Punkte für ${slot.label}`}>
+      {POINTS.map((n) => <button key={n} aria-pressed={slot.value === n} onClick={() => hold(() => { slot.set(n); next() })}>{n}</button>)}
     </div>
     <div className="slot-tools">
-      {slot.value !== undefined && <>
+      {slot.value === undefined ? <p className="hint">{slot.add ? 'Tipp auf die Punkte für eine neue Note.' : 'Noch leer. Tipp auf die Punkte.'}</p> : <>
         {slot.setWeight && <label>Zählt <NativeSelect value={slot.weight} onChange={(e) => slot.setWeight!(Number(e.target.value))}>
           {WEIGHTS.map((w) => <NativeSelectOption key={w} value={w}>{decimal(w)}-fach</NativeSelectOption>)}
         </NativeSelect></label>}
-        <Button variant="ghost" className="touch" onClick={() => slot.set(undefined)}>Löschen</Button>
+        <Button variant="ghost" className="touch" onClick={() => hold(() => slot.set(undefined))}>Löschen</Button>
       </>}
     </div>
   </>

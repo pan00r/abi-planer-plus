@@ -40,6 +40,7 @@ There is no linter.
 - Forecasts stay in the background. Pages show only entered results (`isEntered`); open ones are empty. Never show an assumed number as a result, and do not use the word "Prognose" in the interface.
 - `model.ts` turns a `Projection` into rows, status and grade for the pages. The grade is null unless `isPassed`.
 - `entry.ts` describes every grade form as `Slot`s, `EntryForm.tsx` draws them with one shared keypad. The form opens inside the page, under the subject.
+- `motion.ts` has the curve and `isCalm()` for animations started from code. Everything else moves in CSS.
 - `theme.ts` switches light and dark. `index.html` sets the class before the first paint.
 
 ## Design
@@ -51,6 +52,7 @@ The app looks like a printed Zeugnis: one sheet of paper, STIX Two Text, dotted 
 - The Textmarker mascot (`Marker.tsx`) appears in the logo and at key moments only: empty, warning, and on the Ziel page, where it says whether the target is realistic.
 - If admission or passing fails, show no Abiturnote and say why.
 - Things you tap must not move while you tap them. The entry form unfolds once per subject; grade entry itself has press feedback only. Nothing opened with the keyboard animates.
+- Motion shows what changed: the nav underline and the dark field in a switch slide to the new choice, pages fade in, the seal is stamped once per visit and again after a failed condition is met. With reduced motion only fades remain.
 - Touch targets are at least 44 px. Colours for light and dark are tokens in `src/index.css`, layout is in `src/app/styles.css`. Base components are shadcn/ui.
 
 ## Out of scope for v1

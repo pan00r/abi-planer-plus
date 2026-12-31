@@ -2,6 +2,7 @@ import { isEntered, RULES, subject, TERM_NAMES, TERMS, W_SEMINAR, type Item, typ
 import { nameOf, type Model } from '../model'
 import { Leader, Notice, Points, TableHead } from '../parts'
 
+const count = (n: number) => `${n} ${n === 1 ? 'Ergebnis' : 'Ergebnisse'}`
 const sumOf = (items: Item[]) => items.reduce((n, x) => n + x.points, 0)
 const describe = (x: Item) => `${subject(x.subject).name} ${TERM_NAMES[x.term]}`
 
@@ -20,7 +21,8 @@ export function Einbringung({ m }: { m: Model }) {
   const known = (x: Item) => isEntered(p.values[x.subject]?.[x.term])
   const unused = s.unused.filter(known)
   const reasons = [...new Set(unused.map((x) => x.reason))]
-  const swap = s.option?.dropped && s.option.replacement
+  // Named only once both results are entered: before that the swap rests on assumed points.
+  const swap = s.option?.dropped && s.option.replacement && known(s.option.dropped) && known(s.option.replacement)
     ? ` Hier ersetzt ${describe(s.option.replacement)} das Ergebnis ${describe(s.option.dropped)}.` : ''
   const w = p.values[W_SEMINAR]!
   const seminar = [w[0]!, w[1]!, p.seminarPaper!]
@@ -32,7 +34,7 @@ export function Einbringung({ m }: { m: Model }) {
   return <>
     <div className="title">
       <h1>Diese 40 Ergebnisse zählen</h1>
-      <p className="figure small">{sumOf(picked) + seminarSum}<small>{done < 40 ? ' Punkte bisher' : ' von 600'}</small></p>
+      <p className="figure small">{sumOf(picked) + seminarSum}<small>{done < 40 ? 'Punkte bisher' : 'von 600 Punkten'}</small></p>
       <p className="sum">{done < 40
         ? `${done} von 40 Ergebnissen sind da, ${40 - done} noch offen. Bis dahin kann sich die Auswahl ändern.`
         : 'Es ist die beste erlaubte Auswahl aus deinen Ergebnissen.'}</p>
@@ -40,13 +42,13 @@ export function Einbringung({ m }: { m: Model }) {
     <TableHead columns={[...TERM_NAMES, 'Summe']} />
     {groups.map((g) => (
       <section key={g.title}>
-        <h2>{g.title} <small>{g.items.length}</small></h2>
+        <h2>{g.title} <small>{count(g.items.length)}</small></h2>
         <p className="hint">{RULES[g.rule]!.text.replace('Optionsregel: ', '')}{g.rule === 'E9' && swap}</p>
         <Rows p={p} items={g.items} counts />
       </section>
     ))}
     <section>
-      <h2>W-Seminar und Seminararbeit <small>4</small></h2>
+      <h2>W-Seminar und Seminararbeit <small>{count(4)}</small></h2>
       <p className="hint">{RULES.E7!.text} {RULES.H9!.text}</p>
       <div className="row">
         <Leader name="W-Seminar" />
@@ -56,7 +58,7 @@ export function Einbringung({ m }: { m: Model }) {
       </div>
     </section>
     {reasons.length > 0 && <section>
-      <h2>Zählt nicht <small>{unused.length}</small></h2>
+      <h2>Zählt nicht <small>{count(unused.length)}</small></h2>
       {reasons.map((r) => <div key={r}><p className="hint">{r}</p><Rows p={p} items={unused.filter((x) => x.reason === r)} counts={false} /></div>)}
     </section>}
   </>

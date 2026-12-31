@@ -1,15 +1,21 @@
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { flushSync } from 'react-dom'
 import { formatGrade } from '@/rules'
 import { EntryForm } from '../EntryForm'
 import { COLUMNS, EXAM_FORM, keyOf, same, type CellView, type Model, type Row } from '../model'
+import { EASE_OUT, isCalm } from '../motion'
 import { Explain, Leader, More, Notice, Points, TableHead } from '../parts'
 
 export function Noten({ m }: { m: Model }) {
   const { p, grade, status, checks } = m
   const cells = [...m.examRows, ...m.otherRows].flatMap((r) => r.cells)
   const open = cells.some((c) => c && (c.kind === 'leer' || c.kind === 'vorlaeufig'))
+  useEffect(() => { if (grade === null) stamped = false }, [grade])
+  const title = useRef<HTMLDivElement>(null)
+  // Held by the entry form while you type, see EntryForm.tsx.
+  useLayoutEffect(() => { if (!m.selected) title.current!.style.minHeight = '' }, [m.selected])
   return <>
-    <div className="title">
+    <div ref={title} className="title">
       <h1>{grade === null ? 'Noch keine Abiturnote' : 'Deine Abiturnote, Stand jetzt'}</h1>
       {grade !== null && <>
         <p className="figure">{formatGrade(grade)}</p>
@@ -56,8 +62,7 @@ function ResultButton({ m, cell, now }: { m: Model; cell: CellView; now: boolean
     flushSync(() => m.select(open ? null : cell.ref))
     // A form that closes further up must not pull the tapped row away from under the finger.
     window.scrollBy(0, button.getBoundingClientRect().top - before)
-    const calm = e.detail === 0 || matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (!open) document.querySelector('.entry')?.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' })
+    if (!open) document.querySelector('.entry')?.scrollIntoView({ block: 'nearest', behavior: isCalm(e) ? 'auto' : 'smooth' })
   }
   return (
     <button id={keyOf(cell.ref)} className="res" data-kind={cell.kind} data-due={cell.due || undefined} data-now={now || undefined} aria-label={cell.label} aria-expanded={open} onClick={toggle}>
@@ -66,9 +71,31 @@ function ResultButton({ m, cell, now }: { m: Model; cell: CellView; now: boolean
   )
 }
 
+/** Whether the seal has already come down. It does so once per visit, and again when a failed condition is met. */
+let stamped = false
+
 function Seal() {
+  const ref = useRef<SVGSVGElement>(null)
+  useLayoutEffect(() => {
+    const seal = ref.current!
+    if (stamped || isCalm()) { stamped = true; return }
+    // Grades are entered further down, so it waits until you can see it.
+    seal.style.opacity = '0'
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry!.isIntersecting) return
+      observer.disconnect()
+      stamped = true
+      seal.style.opacity = ''
+      seal.animate(
+        [{ opacity: 0, transform: 'rotate(-4deg) scale(1.35)' }, { opacity: 0.7, transform: 'rotate(-11deg) scale(1)' }],
+        { duration: 320, delay: 180, easing: EASE_OUT, fill: 'backwards' },
+      )
+    }, { threshold: 0.6 })
+    observer.observe(seal)
+    return () => { observer.disconnect(); seal.style.opacity = '' }
+  }, [])
   return (
-    <svg className="seal" viewBox="0 0 140 140" role="img" aria-label="Alle Bedingungen erfüllt">
+    <svg ref={ref} className="seal" viewBox="0 0 140 140" role="img" aria-label="Alle Bedingungen erfüllt">
       <defs><path id="seal-path" d="M70 70m-49 0a49 49 0 1 1 98 0a49 49 0 1 1-98 0" /></defs>
       <circle cx="70" cy="70" r="66" /><circle cx="70" cy="70" r="37" />
       <text><textPath href="#seal-path" textLength="300">Alle Bedingungen erfüllt ✻ Stand jetzt ✻</textPath></text>

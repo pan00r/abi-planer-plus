@@ -1,0 +1,550 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-31T15:07:40.000Z",
+  "title": "Design System: Abi-Planer Plus",
+  "extensions": {
+    "colorMeta": {
+      "ink-blue": {
+        "role": "primary",
+        "displayName": "Ink Blue",
+        "canonical": "#23409c",
+        "tonalRamp": [
+          "#01052b",
+          "#09195e",
+          "#1c3793",
+          "#3a5bba",
+          "#5b80e2",
+          "#84a8fe",
+          "#b8cdfe",
+          "#e7efff"
+        ]
+      },
+      "ink-blue-dark": {
+        "role": "primary",
+        "displayName": "Ink Blue (dark)",
+        "canonical": "#a3b8ff",
+        "tonalRamp": [
+          "#050821",
+          "#161f4c",
+          "#2f3c79",
+          "#4e5e9e",
+          "#6f82c5",
+          "#96a8e3",
+          "#c0ccf4",
+          "#e8eeff"
+        ]
+      },
+      "on-ink-blue": {
+        "role": "primary",
+        "displayName": "On Ink Blue",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#424242",
+          "#636363",
+          "#868686",
+          "#ababab",
+          "#cecece",
+          "#eeeeee"
+        ]
+      },
+      "textmarker-yellow": {
+        "role": "secondary",
+        "displayName": "Textmarker Yellow",
+        "canonical": "#ffe34d",
+        "tonalRamp": [
+          "#0f0b00",
+          "#2b2400",
+          "#4d4204",
+          "#736300",
+          "#9a8605",
+          "#c2ab2d",
+          "#ddcf89",
+          "#f5efd0"
+        ]
+      },
+      "correction-red": {
+        "role": "tertiary",
+        "displayName": "Correction Red",
+        "canonical": "#b3261e",
+        "tonalRamp": [
+          "#200000",
+          "#4b0101",
+          "#810404",
+          "#b3251e",
+          "#dd5043",
+          "#fc8272",
+          "#febbb0",
+          "#fee9e5"
+        ]
+      },
+      "correction-red-dark": {
+        "role": "tertiary",
+        "displayName": "Correction Red (dark)",
+        "canonical": "#ffb0a8",
+        "tonalRamp": [
+          "#1b0303",
+          "#411110",
+          "#6c2b27",
+          "#914c47",
+          "#b86f69",
+          "#d99891",
+          "#eec1bc",
+          "#fee9e6"
+        ]
+      },
+      "printing-black": {
+        "role": "neutral",
+        "displayName": "Printing Black",
+        "canonical": "#171b1a",
+        "tonalRamp": [
+          "#0a0c0b",
+          "#222524",
+          "#3f4342",
+          "#606463",
+          "#828786",
+          "#a7acab",
+          "#cbcece",
+          "#edefee"
+        ]
+      },
+      "printing-black-dark": {
+        "role": "neutral",
+        "displayName": "Printing Black (dark)",
+        "canonical": "#e9eeec",
+        "tonalRamp": [
+          "#0a0c0b",
+          "#222524",
+          "#3f4342",
+          "#606463",
+          "#838785",
+          "#a8acaa",
+          "#cccecd",
+          "#edefee"
+        ]
+      },
+      "sheet-white": {
+        "role": "neutral",
+        "displayName": "Sheet White",
+        "canonical": "#fdfefd",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#424342",
+          "#636363",
+          "#858685",
+          "#aaabaa",
+          "#cdcecd",
+          "#eeeeee"
+        ]
+      },
+      "sheet-white-dark": {
+        "role": "neutral",
+        "displayName": "Sheet White (dark)",
+        "canonical": "#191e1c",
+        "tonalRamp": [
+          "#090c0b",
+          "#212523",
+          "#3e4442",
+          "#5f6562",
+          "#818885",
+          "#a7acaa",
+          "#cbcfcd",
+          "#edefee"
+        ]
+      },
+      "desk-grey": {
+        "role": "neutral",
+        "displayName": "Desk Grey",
+        "canonical": "#dfe4e2",
+        "tonalRamp": [
+          "#0a0c0b",
+          "#222524",
+          "#3f4342",
+          "#606463",
+          "#838785",
+          "#a8acaa",
+          "#cccecd",
+          "#edefee"
+        ]
+      },
+      "desk-grey-dark": {
+        "role": "neutral",
+        "displayName": "Desk Grey (dark)",
+        "canonical": "#0e1110",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#222524",
+          "#404342",
+          "#606463",
+          "#838786",
+          "#a8acaa",
+          "#cccecd",
+          "#edefee"
+        ]
+      },
+      "column-tint": {
+        "role": "neutral",
+        "displayName": "Column Tint",
+        "canonical": "#eaeeec",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#222523",
+          "#404342",
+          "#616462",
+          "#838785",
+          "#a8acaa",
+          "#cccecd",
+          "#eeefee"
+        ]
+      },
+      "column-tint-dark": {
+        "role": "neutral",
+        "displayName": "Column Tint (dark)",
+        "canonical": "#272e2b",
+        "tonalRamp": [
+          "#090c0b",
+          "#202523",
+          "#3d4441",
+          "#5d6562",
+          "#808885",
+          "#a5adaa",
+          "#cacfcd",
+          "#edefee"
+        ]
+      },
+      "faded-print": {
+        "role": "neutral",
+        "displayName": "Faded Print",
+        "canonical": "#5c6663",
+        "tonalRamp": [
+          "#080c0b",
+          "#1f2624",
+          "#3b4542",
+          "#5c6663",
+          "#7e8986",
+          "#a4adaa",
+          "#c9cfcd",
+          "#ecefee"
+        ]
+      },
+      "faded-print-dark": {
+        "role": "neutral",
+        "displayName": "Faded Print (dark)",
+        "canonical": "#9ba7a3",
+        "tonalRamp": [
+          "#080c0b",
+          "#1e2624",
+          "#3b4542",
+          "#5b6662",
+          "#7e8985",
+          "#a3adaa",
+          "#c9cfcd",
+          "#ecefee"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#cfd6d3",
+        "tonalRamp": [
+          "#090c0b",
+          "#212523",
+          "#3e4441",
+          "#5f6562",
+          "#818885",
+          "#a7acaa",
+          "#cbcfcd",
+          "#edefee"
+        ]
+      },
+      "hairline-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark)",
+        "canonical": "#343d39",
+        "tonalRamp": [
+          "#090c0a",
+          "#1f2623",
+          "#3c4541",
+          "#5c6661",
+          "#7f8984",
+          "#a4ada9",
+          "#c9cfcd",
+          "#ecefee"
+        ]
+      },
+      "field-line": {
+        "role": "neutral",
+        "displayName": "Field Line",
+        "canonical": "#b5bfbb",
+        "tonalRamp": [
+          "#090c0b",
+          "#1f2623",
+          "#3c4541",
+          "#5d6662",
+          "#7f8985",
+          "#a5adaa",
+          "#cacfcd",
+          "#ecefee"
+        ]
+      },
+      "field-line-dark": {
+        "role": "neutral",
+        "displayName": "Field Line (dark)",
+        "canonical": "#4a5550",
+        "tonalRamp": [
+          "#080c0a",
+          "#1e2623",
+          "#3b4540",
+          "#5b6661",
+          "#7e8984",
+          "#a3aea9",
+          "#c9d0cc",
+          "#ecefee"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The Abiturnote and the target grade, one per page."
+      },
+      "display-small": {
+        "displayName": "Display Small",
+        "purpose": "The points total on Einbringung."
+      },
+      "figure-inline": {
+        "displayName": "Figure Inline",
+        "purpose": "Points needed, at the end of a leader on Ziel."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page title above the figure."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings."
+      },
+      "result": {
+        "displayName": "Result",
+        "purpose": "Every points value in a table or cell."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Subject names and running text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Hints, column heads, options and text buttons."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet",
+        "value": "0 1px 2px rgb(0 0 0 / 0.12), 0 18px 40px -24px rgb(0 0 0 / 0.35)",
+        "purpose": "The page itself, nothing else."
+      },
+      {
+        "name": "selected-slot",
+        "value": "0 0 0 1.5px var(--primary)",
+        "purpose": "Second line around the active slot."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "The one curve for almost everything."
+      },
+      {
+        "name": "press",
+        "value": "140ms",
+        "purpose": "Scale to 0.97 while pressed."
+      },
+      {
+        "name": "page",
+        "value": "160ms",
+        "purpose": "A new page fades in."
+      },
+      {
+        "name": "switch",
+        "value": "200ms",
+        "purpose": "The dark field slides; the entry form unfolds."
+      },
+      {
+        "name": "panel",
+        "value": "220ms",
+        "purpose": "Explanations unfold; the nav underline slides."
+      },
+      {
+        "name": "seal",
+        "value": "320ms",
+        "purpose": "The seal is stamped after a 180ms delay."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone-narrowest",
+        "value": "374px"
+      },
+      {
+        "name": "phone",
+        "value": "599px"
+      },
+      {
+        "name": "narrow",
+        "value": "699px"
+      },
+      {
+        "name": "tablet",
+        "value": "1100px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Text Button",
+      "kind": "button",
+      "refersTo": "text-button",
+      "description": "Quiet actions such as Fertig and Löschen.",
+      "html": "<button class=\"ds-text\">Fertig</button>",
+      "css": ".ds-text{font-family:'STIX Two Text Variable','Times New Roman',serif;font-variant-numeric:lining-nums tabular-nums;min-height:44px;padding:0 12px;border:0;border-radius:var(--radius);background:none;font-size:16px;font-weight:600;color:var(--primary);cursor:pointer;transition:transform 140ms var(--ease-out),background-color 140ms ease,color 140ms ease;}.ds-text:hover{background:var(--muted);color:var(--foreground)}.ds-text:active{transform:scale(.97)}.ds-text:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in oklab,var(--ring) 50%,transparent)}"
+    },
+    {
+      "name": "Disclosure",
+      "kind": "button",
+      "description": "Opens the explanation of a calculated number.",
+      "html": "<button class=\"ds-more\">Wie wird das berechnet?<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></button>",
+      "css": ".ds-more{font-family:'STIX Two Text Variable','Times New Roman',serif;font-variant-numeric:lining-nums tabular-nums;display:flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;font-size:18px;font-weight:600;color:var(--primary);cursor:pointer;transition:transform 140ms var(--ease-out),background-color 140ms ease,color 140ms ease;}.ds-more:hover{text-decoration:underline 1px;text-underline-offset:4px}.ds-more:active{transform:scale(.97)}.ds-more:focus-visible{outline:3px solid var(--ring);outline-offset:1px}"
+    },
+    {
+      "name": "Stepper Button",
+      "kind": "button",
+      "refersTo": "stepper-button",
+      "description": "Changes the target grade by one step; holding repeats.",
+      "html": "<button class=\"ds-step\" aria-label=\"Schlechtere Note\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M12 5v14\"/></svg></button>",
+      "css": ".ds-step{display:grid;place-items:center;width:56px;height:56px;padding:0;border:1.5px solid var(--input);border-radius:50%;background:none;color:var(--primary);cursor:pointer;transition:transform 140ms var(--ease-out),background-color 140ms ease,color 140ms ease;}.ds-step:hover{background:color-mix(in oklab,var(--foreground) 8%,var(--card));}.ds-step:active{transform:scale(.97);background:color-mix(in oklab,var(--primary) 20%,var(--card));}.ds-step:disabled{opacity:.35}.ds-step:focus-visible{outline:3px solid var(--ring);outline-offset:1px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "The four pages; the current one is underlined.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Bereiche\"><button aria-current=\"page\">Noten</button><button>Einbringung</button><button>Ziel</button><button>Fächer</button></nav>",
+      "css": ".ds-nav{display:flex}.ds-nav button{font-family:'STIX Two Text Variable','Times New Roman',serif;font-variant-numeric:lining-nums tabular-nums;position:relative;min-height:44px;padding:0 12px;border:0;background:none;font-size:18px;color:var(--muted-foreground);cursor:pointer;transition:transform 140ms var(--ease-out),background-color 140ms ease,color 140ms ease;}.ds-nav button:hover,.ds-nav [aria-current]{color:var(--foreground)}.ds-nav button:active{transform:scale(.97)}.ds-nav [aria-current]::after{content:'';position:absolute;inset:auto 12px 7px;height:2px;background:var(--foreground)}.ds-nav button:focus-visible{outline:3px solid var(--ring);outline-offset:1px}"
+    },
+    {
+      "name": "Switch",
+      "kind": "chip",
+      "refersTo": "switch",
+      "description": "One of two or three equally wide options.",
+      "html": "<div class=\"ds-switch\" role=\"group\" aria-label=\"Abitur in Englisch\"><button aria-pressed=\"false\">kein Abitur</button><button aria-pressed=\"true\">schriftlich</button><button aria-pressed=\"false\">mündlich</button></div>",
+      "css": ".ds-switch{position:relative;display:flex;width:336px;max-width:100%;box-sizing:border-box;padding:3px;border-radius:calc(var(--radius) + 3px);background:var(--muted)}.ds-switch button{font-family:'STIX Two Text Variable','Times New Roman',serif;font-variant-numeric:lining-nums tabular-nums;flex:1 1 0;height:44px;padding:0 8px;border:0;border-radius:var(--radius);background:none;font-size:16px;color:var(--muted-foreground);cursor:pointer;transition:transform 140ms var(--ease-out),background-color 140ms ease,color 140ms ease;}.ds-switch button:hover{color:var(--foreground)}.ds-switch button[aria-pressed=true]{background:var(--foreground);color:var(--card);font-weight:600}.ds-switch button:active{transform:scale(.97)}.ds-switch button:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in oklab,var(--ring) 50%,transparent)}.ds-switch button:disabled{opacity:.4}"
+    },
+    {
+      "name": "Grade Slot",
+      "kind": "input",
+      "refersTo": "slot",
+      "description": "One grade in the entry form; the active slot takes the next key.",
+      "html": "<div class=\"ds-slots\"><button class=\"ds-slot\" aria-pressed=\"false\">11</button><button class=\"ds-slot\" aria-pressed=\"true\">9<small>×2</small></button><button class=\"ds-slot\" aria-pressed=\"false\">+</button></div>",
+      "css": ".ds-slots{display:flex;gap:6px}.ds-slot{font-family:'STIX Two Text Variable','Times New Roman',serif;font-variant-numeric:lining-nums tabular-nums;min-width:48px;height:48px;padding:0 8px;border:1.5px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:18px;font-weight:700;cursor:pointer;transition:transform 140ms var(--ease-out),background-color 140ms ease,color 140ms ease;}.ds-slot small{margin-left:3px;font-size:13px;font-weight:400}.ds-slot[aria-pressed=true]{border-color:var(--primary);box-shadow:0 0 0 1.5px var(--primary)}.ds-slot[aria-pressed=false]:hover{background:color-mix(in oklab,var(--foreground) 8%,var(--card));}.ds-slot:active{transform:scale(.97)}.ds-slot[aria-pressed=false]:active{background:color-mix(in oklab,var(--primary) 20%,var(--card));}.ds-slot:focus-visible{outline:3px solid var(--ring);outline-offset:1px}"
+    },
+    {
+      "name": "Points Keypad",
+      "kind": "input",
+      "refersTo": "keypad-key",
+      "description": "Shared keypad for 15 to 0 points on the tinted entry form.",
+      "html": "<div class=\"ds-pad\" role=\"group\" aria-label=\"Punkte\"><button aria-pressed=\"false\">15</button><button aria-pressed=\"false\">14</button><button aria-pressed=\"false\">13</button><button aria-pressed=\"false\">12</button><button aria-pressed=\"true\">11</button><button aria-pressed=\"false\">10</button><button aria-pressed=\"false\">9</button><button aria-pressed=\"false\">8</button><button aria-pressed=\"false\">7</button><button aria-pressed=\"false\">6</button><button aria-pressed=\"false\">5</button><button aria-pressed=\"false\">4</button><button aria-pressed=\"false\">3</button><button aria-pressed=\"false\">2</button><button aria-pressed=\"false\">1</button><button aria-pressed=\"false\">0</button></div>",
+      "css": ".ds-pad{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;padding:12px;background:var(--muted)}.ds-pad button{font-family:'STIX Two Text Variable','Times New Roman',serif;font-variant-numeric:lining-nums tabular-nums;height:48px;padding:0;border:0;border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:18px;font-weight:600;cursor:pointer;transition:transform 140ms var(--ease-out),background-color 140ms ease,color 140ms ease;}.ds-pad button[aria-pressed=false]:hover{background:color-mix(in oklab,var(--foreground) 8%,var(--card));}.ds-pad button[aria-pressed=false]:active{background:color-mix(in oklab,var(--primary) 20%,var(--card));}.ds-pad button:active{transform:scale(.97)}.ds-pad button[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground)}.ds-pad button:focus-visible{outline:3px solid var(--ring);outline-offset:1px}"
+    },
+    {
+      "name": "Result Row",
+      "kind": "custom",
+      "refersTo": "result-cell",
+      "description": "Subject, dotted leader and results: complete, lacking grades (current half-year), due, later, and not counted (Einbringung).",
+      "html": "<div class=\"ds-row\"><span class=\"ds-leader\"><span>Mathematik</span><small>schriftlich</small></span><button class=\"ds-res\">12</button><button class=\"ds-res\" data-light data-now>10</button><button class=\"ds-res\" data-due>+</button><button class=\"ds-res\" data-later>–</button><button class=\"ds-res\" data-out><span>4</span></button></div>",
+      "css": ".ds-row{font-family:'STIX Two Text Variable','Times New Roman',serif;font-variant-numeric:lining-nums tabular-nums;display:grid;grid-template-columns:minmax(0,1fr) repeat(5,64px);align-items:center;background:var(--card);color:var(--foreground);font-size:18px}.ds-leader{display:flex;align-items:baseline;gap:10px;min-width:0;overflow:hidden;white-space:nowrap}.ds-leader small{font-size:15px;color:var(--muted-foreground)}.ds-leader::after{content:'';flex:1;min-width:12px;margin-right:10px;border-bottom:2px dotted var(--input);transform:translateY(-3px)}.ds-res{font-family:'STIX Two Text Variable','Times New Roman',serif;font-variant-numeric:lining-nums tabular-nums;min-width:44px;height:44px;padding:0;border:0;background:none;color:inherit;font-size:21px;font-weight:600;cursor:pointer;transition:transform 140ms var(--ease-out),background-color 140ms ease,color 140ms ease;}.ds-res[data-light],.ds-res[data-later]{font-weight:400}.ds-res[data-later]{color:var(--muted-foreground)}.ds-res[data-due]{color:var(--primary)}.ds-res[data-now]{background:var(--muted)}.ds-res:hover{background:color-mix(in oklab,var(--foreground) 8%,var(--card));}.ds-res:active{transform:scale(.97);background:color-mix(in oklab,var(--primary) 20%,var(--card));}.ds-res:focus-visible{outline:3px solid var(--ring);outline-offset:1px}.ds-res[data-out]{color:var(--muted-foreground);font-weight:400}.ds-res[data-out] span{position:relative}.ds-res[data-out] span::after{content:'';position:absolute;inset:50% -4px auto;border-top:1.5px solid;transform:rotate(-24deg)}"
+    },
+    {
+      "name": "Sheet Title",
+      "kind": "custom",
+      "refersTo": "sheet",
+      "description": "The sheet with its title block: light headline, one large figure, double rule.",
+      "html": "<div class=\"ds-sheet\"><div class=\"ds-title\"><h1>Deine Abiturnote, Stand jetzt</h1><p class=\"ds-figure\">2,1</p></div></div>",
+      "css": ".ds-sheet{font-family:'STIX Two Text Variable','Times New Roman',serif;font-variant-numeric:lining-nums tabular-nums;padding:36px 48px 40px;background:var(--card);color:var(--foreground);box-shadow:0 1px 2px rgb(0 0 0 / .12),0 18px 40px -24px rgb(0 0 0 / .35)}.ds-title{display:grid;justify-items:center;text-align:center;padding-bottom:24px;border-bottom:3px double var(--foreground)}.ds-title h1{margin:0;font-size:24px;font-weight:400;line-height:1.45}.ds-figure{margin:0;font-size:152px;line-height:.98;letter-spacing:-.04em}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Printed Zeugnis",
+    "overview": "The app is one sheet of official paper lying on a grey desk. It uses what a printed certificate uses: one serif typeface, centred headings, dotted leaders from a subject to its results, double rules and a round seal. A Zeugnis looks premium and trustworthy, and students already know how to read one.\n\nType does the work that cards, badges and charts do elsewhere. Weight, tint and a struck-through line say what a result means, and one very large figure says what the page is about. Colour is kept back for actions and warnings. Controls are printed and quiet: flat, nearly square, and with a short answer to the finger.\n\nThe Textmarker mascot is the one friendly object on the desk. It appears in the logo and at key moments, never permanently beside the grades. The look rejects playful notebooks, card grids and dashboards.",
+    "keyCharacteristics": [
+      "One sheet, one column, one large figure per page.",
+      "One serif family for everything, including controls.",
+      "Dotted leaders, double rules and thin lines instead of boxes.",
+      "Ink blue for actions, red for warnings, yellow for the mascot only.",
+      "Flat controls with 2px corners and touch targets of at least 44px.",
+      "Light and dark as equal versions of the same sheet."
+    ],
+    "rules": [
+      {
+        "name": "The One Ink Rule",
+        "body": "Ink Blue means \"you can tap this\" or \"you chose this\". The seal is the only exception. Never colour a heading or a plain number blue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mascot's Yellow Rule",
+        "body": "Yellow belongs to the Textmarker. It is never a background, a highlight behind text or a status colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Pen Rule",
+        "body": "Red marks a problem the student has to know about. A low grade is not a warning and stays black.",
+        "section": "colors"
+      },
+      {
+        "name": "The Weight Has Meaning Rule",
+        "body": "In a result, bold (600) is complete and light (400) still lacks grades. Struck through and grey does not count, and appears on Einbringung only. Never change the weight of a result for decoration.",
+        "section": "typography"
+      },
+      {
+        "name": "The Same Digits Rule",
+        "body": "Numbers that change or stand in columns use lining tabular figures, so that nothing shifts when a value changes.",
+        "section": "typography"
+      },
+      {
+        "name": "The Still Target Rule",
+        "body": "Things you tap must not move while you tap them. Fix the width of changing numbers, reserve height for changing text, and correct the scroll position when something above opens or closes.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Print Rule",
+        "body": "Nothing printed on the sheet casts a shadow. If an element needs to stand out, use weight, Column Tint or a line.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do give each page one large figure or one clear question, and close its title block with the double rule.",
+      "Do keep every touch target at least 44px high and wide.",
+      "Do use the CSS variables in `src/index.css`, and check every change in light and dark.",
+      "Do connect a name and its value with a dotted leader. On phones, where the results sit under the name, a thin rule separates the subjects instead.",
+      "Do build on the shadcn/ui components in `src/components/ui/` and set the printed look in `src/app/styles.css`.",
+      "Do offer \"Wie wird das berechnet?\" for every calculated number.",
+      "Do write the interface in German with \"du\" and keep the official terms."
+    ],
+    "donts": [
+      "Don't use card grids, dashboard tiles or a playful notebook look.",
+      "Don't add a second typeface or an icon where a word is clear.",
+      "Don't put shadows, gradients or corners above 2px on anything printed on the sheet, except the 5px track of a switch and the round stepper buttons and seal.",
+      "Don't show an assumed number as a result or use the word \"Prognose\". An open result is a plus or a dash.",
+      "Don't show an Abiturnote when admission or passing fails. Say why instead.",
+      "Don't use Textmarker Yellow outside the mascot, or place the mascot permanently beside the grades.",
+      "Don't move anything while it is being tapped, and don't animate grade entry beyond the press feedback."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "58678457b6deef5523ca60dd9d5cf14bc11e937e4ba25f8c35cdcd5c5e1a5840"
+  }
+}
