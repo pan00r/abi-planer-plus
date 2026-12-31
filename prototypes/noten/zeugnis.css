@@ -1,0 +1,42 @@
+:root[data-variant='zeugnis'] {
+  --background: #dfe4e2; --foreground: #171b1a; --card: #fdfefd; --popover: #fdfefd; --popover-foreground: #171b1a;
+  --muted: #eaeeec; --muted-foreground: #5c6663; --accent: #eaeeec; --accent-foreground: #171b1a;
+  --primary: #23409c; --primary-foreground: #ffffff; --border: #cfd6d3; --input: #b5bfbb; --ring: #23409c; --radius: 0.125rem;
+  --marker: #ffe34d; --marker-ink: #171b1a;
+  font-family: 'STIX Two Text Variable', serif;
+}
+.dark[data-variant='zeugnis'] {
+  --background: #0e1110; --foreground: #e9eeec; --card: #191e1c; --popover: #191e1c; --popover-foreground: #e9eeec;
+  --muted: #272e2b; --muted-foreground: #9ba7a3; --accent: #272e2b; --accent-foreground: #e9eeec;
+  --primary: #a3b8ff; --primary-foreground: #0e1110; --border: #343d39; --input: #4a5550; --ring: #a3b8ff; --marker-ink: #0e1110;
+}
+.zeugnis { font-size: 18px; line-height: 1.45; min-height: 100dvh; padding-bottom: 96px; }
+.zeugnis .top { max-width: 940px; margin-inline: auto; padding: 10px 20px; }
+.zeugnis .top nav button { padding: 0 12px; color: var(--muted-foreground); } .zeugnis .top nav [aria-current] { color: var(--foreground); box-shadow: inset 0 -2px var(--foreground); }
+.sheet { max-width: 900px; margin-inline: auto; background: var(--card); padding: 48px 72px 56px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.12), 0 18px 40px -24px rgb(0 0 0 / 0.35); }
+.z-title { position: relative; display: grid; justify-items: center; text-align: center; padding-bottom: 28px; border-bottom: 3px double var(--foreground); }
+.z-title h1 { font-size: 24px; font-weight: 400; }
+.z-grade { font-size: 176px; line-height: 0.98; font-weight: 400; letter-spacing: -0.045em; font-variant-numeric: lining-nums; }
+.z-sum { max-width: 46ch; text-wrap: balance; }
+.z-seal { position: absolute; right: 0; top: 34px; width: 144px; transform: rotate(-11deg); fill: none; stroke: var(--primary); stroke-width: 2.5; opacity: 0.85; }
+.z-seal text { fill: var(--primary); stroke: none; font-size: 15px; font-weight: 600; } .z-seal path:last-child { stroke-width: 6; }
+.zeugnis section h2 { font-size: 21px; font-weight: 600; padding: 22px 0 4px; }
+.zeugnis section:first-of-type h2 { padding-top: 0; }
+.z-row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, 64px) 72px; align-items: center; }
+.z-head { position: sticky; top: 0; z-index: 2; background: var(--card); padding: 12px 0 6px; text-align: center; font-size: 16px; color: var(--muted-foreground); }
+.z-name { display: flex; align-items: baseline; gap: 10px; min-width: 0; overflow: hidden; white-space: nowrap; } .z-name small { font-size: 15px; font-style: normal; color: var(--muted-foreground); }
+.z-name::after { content: ''; flex: 1; min-width: 12px; margin-right: 10px; border-bottom: 2px dotted var(--input); transform: translateY(-3px); }
+.zeugnis .res { height: 44px; font-size: 21px; font-variant-numeric: lining-nums tabular-nums; }
+.zeugnis .res .num { font-weight: 600; } .zeugnis .res small { font-size: 13px; font-weight: 400; }
+.zeugnis .res[data-kind='prognose'] .num { font-style: italic; font-weight: 400; }
+.zeugnis .res[data-counts='false']:not([data-kind='leer']) .num { color: var(--muted-foreground); font-weight: 400; text-decoration: line-through 1.5px; }
+.zeugnis .res[data-kind='leer'] { color: var(--primary); }
+.zeugnis .res[aria-pressed='true'] { background: var(--primary); } .zeugnis .res[aria-pressed='true'] .num { color: var(--primary-foreground) !important; }
+.z-entry { margin: 4px -28px 14px; padding: 12px 28px 18px; background: var(--muted); border-left: 4px solid var(--primary); transition: opacity 180ms var(--ease-out); @starting-style { opacity: 0; } }
+.z-foot { padding-top: 18px; font-size: 16px; color: var(--muted-foreground); }
+.zeugnis .notice { text-align: left; padding-top: 16px; }
+@media (max-width: 1100px) and (min-width: 700px) { .sheet { margin-inline: 20px; padding-inline: 48px; } }
+@media (max-width: 699px) {
+  .sheet { padding: 24px 16px 40px; } .z-grade { font-size: 120px; } .z-seal { width: 84px; top: 52px; }
+  .z-row { grid-template-columns: repeat(5, 1fr); padding-top: 8px; } .z-row > :first-child { grid-column: 1 / -1; } .z-head > :first-child { display: none; } .z-entry { margin-inline: -16px; padding-inline: 14px; }
+}

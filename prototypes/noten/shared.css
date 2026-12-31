@@ -1,0 +1,43 @@
+@import '../../src/index.css';
+@import '@fontsource-variable/playpen-sans';
+@import '@fontsource-variable/stix-two-text';
+@import '@fontsource-variable/stix-two-text/wght-italic.css';
+@import '@fontsource-variable/figtree';
+@import '@fontsource-variable/archivo';
+
+:root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); color-scheme: light; --warn: #b3261e; --warn-soft: #fdeae8; }
+.dark { color-scheme: dark; --warn: #ffb0a8; --warn-soft: #43201f; }
+html { -webkit-text-size-adjust: 100%; }
+body { font-family: inherit; }
+button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.res, .slot, .pad button, .top button, .touch { transition: transform 140ms var(--ease-out); } :is(.res, .slot, .tasten button, .top button, .touch):active { transform: scale(0.96); }
+:is(.res, .slot, .pad button, .top nav button, .more-trigger):focus-visible { outline: 3px solid var(--ring); outline-offset: 1px; }
+
+.top { display: flex; align-items: center; gap: 22px; padding-top: env(safe-area-inset-top); }
+.top .brand { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 18px; white-space: nowrap; }
+.top nav { display: flex; } .top nav button { min-height: 44px; } .top .theme { margin-left: auto; width: 44px; height: 44px; }
+.later { display: grid; place-content: center; min-height: 60dvh; text-align: center; gap: 8px; } .later h1 { font-size: 32px; font-weight: 700; }
+.res { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; }
+.res .num { white-space: nowrap; }
+
+.more-trigger { display: flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; color: var(--primary); } .more-trigger svg { width: 18px; transition: transform 160ms var(--ease-out); } .more-trigger[data-panel-open] svg { transform: rotate(180deg); }
+.steps { display: grid; gap: 8px; padding-bottom: 10px; font-size: 15px; } .steps dl > div, .checks li { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-top: 1px solid var(--border); } .steps dd { font-weight: 600; text-align: right; } .steps p { color: var(--muted-foreground); }
+.checks { font-size: 15px; padding-bottom: 10px; } .checks [data-ok='false'] { color: var(--warn); font-weight: 600; }
+.notice { display: flex; align-items: flex-start; gap: 18px; } .notice .marker-figure { flex: none; } .notice b { font-size: 1.15em; } .notice li + li { margin-top: 6px; }
+.notice[data-kind='warnung'] b { color: var(--warn); } .k-result .notice b { color: #fff; }
+
+.entry, .entry-body { display: grid; gap: 12px; } .entry { scroll-margin: 24px 0 84px; } .entry-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .entry-head h2, .entry-head [data-slot='drawer-title'] { font-size: 20px; line-height: 1.2; font-weight: 700; }
+.touch { min-height: 44px; padding-inline: 12px; font-size: 16px; font-weight: 600; color: var(--primary); }
+.modes { width: 100%; background: var(--muted); padding: 3px; border-radius: calc(var(--radius) + 3px); } .z-entry .modes { background: var(--card); }
+.modes button { flex: 1; height: 44px; font-size: 15px; border-radius: var(--radius) !important; color: var(--muted-foreground); } .modes button[aria-pressed='true'] { background: var(--card); color: var(--foreground); font-weight: 700; box-shadow: 0 1px 3px rgb(0 0 0 / 0.16); } .z-entry .modes button[aria-pressed='true'] { background: var(--foreground); color: var(--card); }
+.slot-groups { display: flex; flex-wrap: wrap; gap: 10px 24px; } .slot-group > span { font-size: 14px; color: var(--muted-foreground); } .slot-group > div { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px; }
+.slot { min-width: 48px; height: 48px; padding: 0 8px; border: 1.5px solid var(--input); border-radius: var(--radius); background: var(--card); font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; } .slot[aria-pressed='true'] { border-color: var(--primary); box-shadow: 0 0 0 1.5px var(--primary); } .slot small { font-weight: 400; font-size: 13px; margin-left: 3px; }
+.pad.tasten { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; } .pad.tasten button { height: 48px; border-radius: var(--radius); background: var(--muted); font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; } .z-entry .pad.tasten button { background: var(--card); } .pad.tasten button[aria-pressed='true'], .z-entry .pad.tasten button[aria-pressed='true'] { background: var(--primary); color: var(--primary-foreground); }
+.pad.skala { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 3px; touch-action: pan-y; cursor: ew-resize; } .pad.skala button { height: 64px; display: flex; flex-direction: column; justify-content: flex-end; cursor: inherit; font-weight: 600; } .pad.skala button::before { content: ''; height: calc(10px + var(--p) * 28px); border-radius: 4px; background: var(--muted); } .pad.skala [data-below='true']::before { background: var(--heat); } .pad.skala [aria-pressed='true'] { color: var(--primary); font-weight: 800; }
+.slot-tools { display: flex; align-items: center; justify-content: space-between; } .slot-tools label { display: flex; align-items: center; gap: 8px; } .slot-tools select { height: 44px; font-size: 16px; }
+.entry-result { border-top: 1px solid var(--border); padding-top: 10px; } .entry-result b { font-size: 1.3em; } .entry-note { color: var(--muted-foreground); font-size: 15px; }
+[data-slot='drawer-overlay'] { backdrop-filter: none !important; }
+.entry-drawer { max-width: 640px; margin-inline: auto !important; font-size: 16px; } .entry-drawer .entry { padding: 8px 20px max(20px, env(safe-area-inset-bottom)); overflow-y: auto; }
+@media (max-width: 599px) { .top { flex-wrap: wrap; gap: 0 8px; } .top nav { order: 3; width: 100%; justify-content: space-between; } }
+@media (hover: hover) and (pointer: fine) { :is(.res, .tasten button, .slot):not([aria-pressed='true']):hover { filter: brightness(0.95); } }
+@media (prefers-reduced-motion: reduce) { .res, .slot, .pad button, .top button, .touch, .k-parts i i, .more-trigger svg, .heft-card, .c-dock { transition: none; } }

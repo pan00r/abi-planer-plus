@@ -1,0 +1,42 @@
+:root[data-variant='kompass'] {
+  --background: #f5f8f7; --foreground: #0d2b2b; --card: #ffffff; --popover: #ffffff; --popover-foreground: #0d2b2b;
+  --muted: #e4ecea; --muted-foreground: #55706e; --accent: #e4ecea; --accent-foreground: #0d2b2b;
+  --primary: #0b6e69; --primary-foreground: #ffffff; --border: #d3dfdc; --input: #aac0bc; --ring: #0b6e69; --radius: 0.375rem;
+  --heat: #35b3a4; --marker: #ffe02e; --marker-ink: #0d2b2b;
+  font-family: 'Archivo Variable', sans-serif;
+}
+.dark[data-variant='kompass'] {
+  --background: #071c1d; --foreground: #e3f3f0; --card: #0e2a2b; --popover: #0e2a2b; --popover-foreground: #e3f3f0;
+  --muted: #143536; --muted-foreground: #8fb0ac; --accent: #143536; --accent-foreground: #e3f3f0;
+  --primary: #62d9c9; --primary-foreground: #071c1d; --border: #1f4445; --input: #38625f; --ring: #62d9c9; --heat: #1d9184; --marker-ink: #071c1d;
+}
+.kompass { min-height: 100dvh; padding-bottom: 88px; font-variant-numeric: tabular-nums; }
+.kompass .top { padding: 8px 32px; } .kompass .top nav button { padding: 0 12px; color: var(--muted-foreground); font-weight: 500; } .kompass .top nav [aria-current] { color: var(--primary); font-weight: 700; }
+.kompass main:not(.later) { padding: 0 32px; max-width: 1360px; margin-inline: auto; } .kompass main > .notice { padding: 20px 0 28px; font-size: 18px; }
+.c-scale { padding: 106px 28px 0; position: relative; }
+.c-now { position: absolute; bottom: 100%; padding-bottom: 6px; display: grid; justify-items: center; white-space: nowrap; transform: translateX(-50%); }
+.c-now span { font-size: 14px; color: var(--muted-foreground); } .c-now strong { font-size: 76px; line-height: 74px; font-weight: 750; letter-spacing: -0.045em; }
+.c-track { position: relative; height: 92px; }
+.c-tick { position: absolute; top: 12px; width: 2px; margin-left: -1px; height: 14px; background: var(--input); font-style: normal; } .c-tick[data-size='m'] { height: 22px; } .c-tick[data-size='l'] { height: 32px; background: var(--foreground); }
+.c-tick span { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); padding-top: 4px; font-size: 13px; color: var(--muted-foreground); } .c-tick[data-size='l'] span { font-size: 17px; font-weight: 700; color: var(--foreground); }
+.c-way { position: absolute; top: 8px; height: 22px; background: var(--marker); border-radius: 3px 8px 4px 7px; }
+.c-pin { position: absolute; top: 0; width: 6px; margin-left: -3px; height: 48px; border-radius: 3px; background: var(--foreground); }
+.c-track input { position: absolute; inset: 0 -22px auto; width: calc(100% + 44px); height: 56px; margin: 0; appearance: none; background: none; cursor: grab; touch-action: pan-y; }
+.c-track input::-webkit-slider-thumb { appearance: none; width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle, var(--card) 0 5px, var(--primary) 5.5px 15px, transparent 15.5px); }
+.c-track input::-moz-range-thumb { width: 44px; height: 44px; border: 0; border-radius: 50%; background: radial-gradient(circle, var(--card) 0 5px, var(--primary) 5.5px 15px, transparent 15.5px); }
+.c-need { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 40px; min-height: 76px; margin: 0 -28px; } .c-need p > span { display: block; font-size: 14px; color: var(--muted-foreground); } .c-need p > b { font-size: 19px; } .c-need .c-goal { color: var(--primary); font-weight: 800; }
+.c-grid { display: grid; grid-auto-flow: column; grid-template-rows: 36px repeat(5, 46px); grid-template-columns: 58px repeat(var(--n), minmax(0, 1fr)); gap: 3px; padding-top: 18px; }
+.c-subject { display: contents; } .c-term { align-self: center; font-size: 14px; color: var(--muted-foreground); }
+.c-name { white-space: nowrap; font-size: clamp(14px, 1.4vw, 17px); display: grid; place-items: center; font-weight: 700; border-radius: 6px; } .c-name abbr { text-decoration: none; } .c-name > span { display: none; }
+.c-subject[data-exam='true'] .c-name { box-shadow: inset 0 -3px var(--foreground); border-radius: 0; } .c-subject[data-active='true'] .c-name { color: var(--primary); }
+.kompass .res, .kompass .res-none { width: 100%; height: 100%; min-height: 44px; } .kompass .res { border-radius: 6px; font-size: 18px; }
+.kompass .res[data-counts='true'] { background: color-mix(in oklab, var(--heat) calc(var(--p) * 78%), var(--card)); } .kompass .res[data-counts='true'] .num { font-weight: 700; }
+.kompass .res[data-kind='prognose'] .num { font-weight: 450; text-decoration: underline dashed 1.5px; text-underline-offset: 5px; } .kompass .res[data-counts='false'] { color: var(--muted-foreground); }
+.kompass .res small { font-size: 11px; font-weight: 400; } .kompass .res[data-kind='leer'] { box-shadow: inset 0 0 0 1.5px var(--border); color: var(--primary); } .kompass .res[aria-pressed='true'] { outline: 3px solid var(--primary); outline-offset: -1px; }
+.c-below { padding-top: 14px; max-width: 640px; } .c-below > p { font-size: 15px; color: var(--muted-foreground); }
+.c-dock { margin-top: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 18px 14px; transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out); @starting-style { opacity: 0; transform: translateY(6px); } }
+@media (min-width: 700px) { .c-dock .entry { grid-template: 'head body' auto 'modes body' auto 'result body' 1fr / minmax(270px, 1fr) minmax(0, 2fr); gap: 8px 28px; } .c-dock .entry-head { grid-area: head; } .c-dock .modes { grid-area: modes; } .c-dock .modes button { padding: 0 6px; } .c-dock .entry-body { grid-area: body; align-content: start; } .c-dock .entry-note { grid-column: 1 / -1; } .c-dock .entry-result { grid-area: result; border: 0; padding: 0; } }
+@media (max-width: 699px) {
+  .kompass .top { padding-inline: 12px; } .kompass main:not(.later) { padding-inline: 16px; } .c-scale { padding-inline: 16px; } .c-need { margin-inline: -16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .c-now strong { font-size: 64px; } .c-tick[data-size='m'] span { display: none; }
+  .c-grid { grid-auto-flow: row; grid-template-rows: none; grid-template-columns: minmax(0, 1fr) repeat(5, 46px); } .c-term { text-align: center; font-size: 13px; } .c-name { place-items: center start; white-space: normal; box-shadow: none !important; font-weight: 600; font-size: 14px; line-height: 1.15; overflow: hidden; } .c-name abbr { display: none; } .c-name > span { display: block; overflow-wrap: anywhere; hyphens: auto; } .c-subject[data-exam='true'] .c-name { font-weight: 800; }
+}
