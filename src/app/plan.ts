@@ -10,8 +10,11 @@ export const CORE = ['deutsch', 'mathematik', 'geschichte', 'sport']
 export const isComplete = (c: Course) => c.terms.every(Boolean)
 export const examFormsOf = (c: Course, leistungsfach: string) => (isComplete(c) ? allowedForms(c.subject, leistungsfach) : [])
 
-/** Groups of which a student takes one subject. */
-const EITHER_OR: Group[] = ['religion']
+/**
+ * Groups of which a student takes one subject. For Geographie/WR this is a limit of the picker, not a GSO rule: § 19 Abs. 1 S. 6 GSO
+ * requires one of the two and does not clearly forbid both. So validation accepts both, and saved plans that contain them stay as they are.
+ */
+const EITHER_OR: Group[] = ['religion', 'geoWr']
 const areAlternatives = (a: string, b: string) => a !== b && subject(a).group === subject(b).group && EITHER_OR.includes(subject(a).group)
 
 /** The Leistungsfach stays, so nothing that would replace it can be chosen. A subject already taken can always be deselected. */
