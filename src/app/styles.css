@@ -28,6 +28,8 @@ button:disabled { cursor: default; }
 /* The paper stays, what is printed on it fades in. */
 .page { transition: opacity 160ms var(--ease-out); @starting-style { opacity: 0; } }
 .top:has(:is(.brand, nav button):focus-visible) + .sheet .page { transition: none; }
+/* A warning opened with the keyboard has moved the focus into the page. */
+.page:has(:is(h1, .more):focus-visible), .page:has(:is(h1, .more):focus-visible) .docked { transition: none; }
 [data-switching] :is(*, ::before, ::after) { transition: none !important; }
 ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 200ms; }
 .title { position: relative; display: grid; justify-items: center; align-content: start; text-align: center; padding-bottom: 24px; border-bottom: 3px double var(--foreground); }
@@ -127,6 +129,7 @@ section h2 small { font-size: 16px; font-weight: 400; color: var(--muted-foregro
 .notice { display: flex; align-items: flex-start; gap: 18px; padding-top: 16px; text-align: left; }
 .notice b { font-size: 1.15em; }
 .notice li + li { margin-top: 6px; }
+.notice .touch { margin-left: -12px; }
 .notice[data-kind='warnung'] b { color: var(--destructive); }
 
 /* Ziel */

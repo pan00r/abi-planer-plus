@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import type { StudentData } from '@/rules'
 import { demo } from './demo'
 import { Marker } from './Marker'
-import { derive, type CellRef, type Model, type Update } from './model'
+import { derive, type CellRef, type Model, type PlanSection, type Update } from './model'
 import { EASE_OUT, isCalm } from './motion'
 import { Einbringung } from './pages/Einbringung'
 import { Einstellungen, saveFile } from './pages/Einstellungen'
@@ -15,11 +15,12 @@ import { Ziel } from './pages/Ziel'
 import { deviceStore as store } from './storage'
 import { useTheme } from './theme'
 
+const FAECHER = { name: 'Fächer', View: Faecher } as const
 const PAGES = [
   { name: 'Noten', View: Noten },
   { name: 'Einbringung', View: Einbringung },
   { name: 'Ziel', View: Ziel },
-  { name: 'Fächer', View: Faecher },
+  FAECHER,
 ] as const
 const HOME = PAGES[0]
 const SETTINGS = { name: 'Einstellungen', View: null } as const
@@ -76,6 +77,8 @@ function Planner({ initial, leaveDemo, restore, reset }: PlannerProps) {
   const [failed, setFailed] = useState(false)
   const [selected, select] = useState<CellRef | null>(null)
   const [page, setPage] = useState<Page>(HOME)
+  // Set when a warning leads to the Fächer page, not when the navigation does.
+  const [section, setSection] = useState<PlanSection>()
   // A restored backup or a change from another tab.
   const [source, setSource] = useState(initial)
   if (source !== initial) { setSource(initial); setData(initial); select(null) }
@@ -84,11 +87,11 @@ function Planner({ initial, leaveDemo, restore, reset }: PlannerProps) {
 
   const update = useCallback<Update>((change) => setData((d) => { const next = structuredClone(d); change(next); return next }), [])
   const derived = useMemo(() => derive(data), [data])
-  const m: Model = { ...derived, data, update, selected, select }
-  const open = (next: Page, e?: MouseEvent<HTMLElement>) => {
+  const open = (next: Page, e?: MouseEvent<HTMLElement>, section?: PlanSection) => {
     if (e && next !== page && next !== HOME && next !== SETTINGS && !isCalm(e)) slideUnderline(e.currentTarget)
-    setPage(next); select(null); window.scrollTo(0, 0)
+    setPage(next); setSection(section); select(null); window.scrollTo(0, 0)
   }
+  const m: Model = { ...derived, data, update, selected, select, openPlan: (s) => open(FAECHER, undefined, s) }
 
   return (
     <Shell
@@ -102,7 +105,7 @@ function Planner({ initial, leaveDemo, restore, reset }: PlannerProps) {
       {leaveDemo && <div className="banner"><p>Das ist ein Beispiel. Probier alles aus, nichts wird gespeichert.</p><Button variant="ghost" className="touch" onClick={leaveDemo}>Eigene Noten eintragen</Button></div>}
       {failed && <div className="banner" role="alert"><p><b>Deine letzte Änderung ist nicht gespeichert.</b> Das Gerät lässt es nicht zu. Sichere deine Noten als Datei.</p><Button variant="ghost" className="touch" onClick={() => open(SETTINGS)}>Zur Sicherung</Button></div>}
       <div key={page.name} className="page">
-        {page.View ? <page.View m={m} /> : <Einstellungen data={data} restore={(d) => { restore!(d); setPage(HOME) }} reset={reset!} />}
+        {page.View ? <page.View m={m} section={section} /> : <Einstellungen data={data} restore={(d) => { restore!(d); setPage(HOME) }} reset={reset!} />}
       </div>
       <p className="foot">Ohne Gewähr. Verbindlich ist die Auskunft deiner Schule.</p>
     </Shell>

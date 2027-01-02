@@ -154,6 +154,38 @@ describe('changing subjects', () => {
   })
 })
 
+describe('warning', () => {
+  const graded = (points: number) => {
+    const d = setUp()
+    for (const id of [...d.plan.courses.map((c) => c.subject), 'w-seminar']) d.entries[id] = { 0: { report: points } }
+    return d
+  }
+  it('leads to the courses for a problem with the course programme', () => {
+    const d = setUp()
+    removeCourse(d.plan, 'kunst')
+    expect(derive(d).status).toMatchObject({ kind: 'warnung', target: 'courses' })
+  })
+  it('leads to the courses for a shortened Leistungsfach', () => {
+    const d = setUp()
+    d.plan.courses.find((c) => c.subject === 'englisch')!.terms[3] = false
+    expect(derive(d).status).toMatchObject({ kind: 'warnung', target: 'courses' })
+  })
+  it('leads to the exams if only they are wrong', () => {
+    const d = setUp()
+    d.plan.exams.pop()
+    expect(derive(d).status).toMatchObject({ kind: 'warnung', target: 'exams' })
+  })
+  it('leads to the courses first if both are wrong', () => {
+    const d = setUp()
+    removeCourse(d.plan, 'biologie')
+    expect(d.plan.exams).toHaveLength(4)
+    expect(derive(d).status).toMatchObject({ kind: 'warnung', target: 'courses' })
+  })
+  it.each([['failed conditions', 1], ['0 points', 0]])('leads nowhere for %s', (_, points) => {
+    expect(derive(graded(points)).status).toMatchObject({ kind: 'warnung', target: null })
+  })
+})
+
 describe('backup', () => {
   const full: StudentData = {
     ...structuredClone(demo),

@@ -1,5 +1,6 @@
 import { ChevronDownIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { RULES, type Explanation } from '@/rules'
 import { Marker } from './Marker'
@@ -19,9 +20,9 @@ export function Points({ points, outOf, due }: Partial<Pick<CellView, 'points' |
   return <span className="num">{points ?? (due ? '+' : '–')}{outOf && points !== undefined && <small>/{outOf}</small>}</span>
 }
 
-export function More({ label, children }: { label: string; children: ReactNode }) {
+export function More({ label, open, children }: { label: string; open?: boolean; children: ReactNode }) {
   return (
-    <Collapsible>
+    <Collapsible defaultOpen={open}>
       <CollapsibleTrigger className="more">{label}<ChevronDownIcon aria-hidden="true" /></CollapsibleTrigger>
       <CollapsibleContent className="panel">{children}</CollapsibleContent>
     </Collapsible>
@@ -42,9 +43,10 @@ export function Explain({ e }: { e: Explanation }) {
   )
 }
 
-/** The Textmarker speaks up here only when something is missing or wrong. On the Ziel page it judges the target. */
-export function Notice({ m }: { m: Model }) {
+/** The Textmarker speaks up here only when something is missing or wrong. On the Ziel page it judges the target. `here`: already on the page that fixes it. */
+export function Notice({ m, here }: { m: Model; here?: boolean }) {
   const { status } = m
+  const target = status.kind === 'warnung' && !here ? status.target : null
   if (status.kind === 'ok') return null
   return (
     <div className="notice" data-kind={status.kind} role="status">
@@ -55,6 +57,7 @@ export function Notice({ m }: { m: Model }) {
             <b>So reicht es noch nicht.</b>
             <ul>{status.reasons.slice(0, 3).map((r) => <li key={r}>{r}</li>)}</ul>
             {status.reasons.length > 3 && <p>Und {status.reasons.length - 3} weitere.</p>}
+            {target && <Button variant="ghost" className="touch" onClick={() => m.openPlan(target)}>Fächer ändern</Button>}
           </div>}
     </div>
   )

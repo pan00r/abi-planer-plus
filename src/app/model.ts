@@ -1,5 +1,5 @@
 import {
-  isEntered, isPassed, project, subject, TERM_NAMES, TERMS, W_SEMINAR,
+  isEntered, isPassed, project, subject, TERM_NAMES, TERMS, validateCourses, W_SEMINAR,
   type Check, type ExamForm, type Projection, type StudentData, type Term, type ValueKind,
 } from '@/rules'
 
@@ -27,10 +27,13 @@ export interface Row {
   /** 12/1, 12/2, 13/1, 13/2, Abitur. Null where the subject has nothing. */
   cells: (CellView | null)[]
 }
+/** The parts of the Fächer page where a plan is corrected: belegte Fächer or Abiturfächer. */
+export type PlanSection = 'courses' | 'exams'
 export type Status =
   | { kind: 'ok'; text: string }
   | { kind: 'offen'; text: string }
-  | { kind: 'warnung'; reasons: string[] }
+  /** `target` is where the problem can be fixed. Null if it comes from the results, not from the plan. */
+  | { kind: 'warnung'; reasons: string[]; target: PlanSection | null }
 
 export interface Model {
   data: StudentData
@@ -47,6 +50,8 @@ export interface Model {
   grade: number | null
   selected: CellRef | null
   select: (ref: CellRef | null) => void
+  /** Goes to the Fächer page, with this section open. */
+  openPlan: (section: PlanSection) => void
 }
 
 export const COLUMNS = [...TERM_NAMES, 'Abitur']
@@ -97,14 +102,18 @@ function rowsOf(data: StudentData, p: Projection, now: number): Row[] {
   }]
 }
 
-function statusOf(p: Projection, checks: Check[]): Status {
-  if (p.problems.length) return { kind: 'warnung', reasons: p.problems.map((x) => x.text) }
+function statusOf(data: StudentData, p: Projection, checks: Check[]): Status {
+  if (p.problems.length) {
+    // Results are selected only for a valid plan, so with a selection the problem lies in the points.
+    const target = p.selection ? null : validateCourses(data.plan).length ? 'courses' : 'exams'
+    return { kind: 'warnung', reasons: p.problems.map((x) => x.text), target }
+  }
   if (p.total === null) {
     const names = p.needsEstimate.map(nameOf)
     const list = names.length > 3 ? `${names.slice(0, 3).join(', ')} und ${names.length - 3} weitere` : names.join(', ')
     return { kind: 'offen', text: `Trag für jedes Fach mindestens ein Ergebnis ein. Es fehlen noch: ${list}.` }
   }
-  if (!isPassed(p)) return { kind: 'warnung', reasons: checks.filter((c) => !c.ok).map((c) => `${c.label}. Du hast ${c.actual}.`) }
+  if (!isPassed(p)) return { kind: 'warnung', reasons: checks.filter((c) => !c.ok).map((c) => `${c.label}. Du hast ${c.actual}.`), target: null }
   return { kind: 'ok', text: p.gradeExplanation?.notes?.[0] ?? 'Besser geht es nicht.' }
 }
 
@@ -114,7 +123,7 @@ export function derive(data: StudentData) {
   const rows = rowsOf(data, p, now)
   const checks = [...p.admission, ...p.passing]
   return {
-    p, checks, now, status: statusOf(p, checks), grade: isPassed(p) ? p.grade : null,
+    p, checks, now, status: statusOf(data, p, checks), grade: isPassed(p) ? p.grade : null,
     examRows: rows.filter((r) => r.exam), otherRows: rows.filter((r) => !r.exam),
   }
 }
