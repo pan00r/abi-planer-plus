@@ -63,3 +63,17 @@ The app looks like a printed Zeugnis: one sheet of paper, STIX Two Text, dotted 
 ## Out of scope for v1
 
 What-if copies, AbiBac, repeating a year, accounts, timetable, homework, chat, AI features, grades 5–11, other states.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live in GitHub Issues of `pan00r/abi-planer-plus` (public). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
