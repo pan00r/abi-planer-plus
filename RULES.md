@@ -89,7 +89,7 @@ To be confirmed by an Oberstufenkoordinator before the app is shared widely.
 |---|---|---|
 | O1 | § 29 says "gerundet" but does not define x.5. | Rounds x.5 up; anything below 1 stays 0. |
 | O2 | § 52 Abs. 2 Nr. 2 divides by three without a rounding rule. | Rounds as in Anlage 12. |
-| O3 | § 19 Abs. 8 S. 2 and S. 3 differ on whether a temporary Sport exemption needs a replacement subject. | Accepts the exemption and tells the student to ask the school. |
+| O3 | § 19 Abs. 8 S. 2 and S. 3 differ on whether a temporary Sport exemption needs a replacement subject. | Accepts an exemption in saved data without asking for a replacement subject. The interface does not offer the exemption at present. |
 | O4 | Anlage 3 gives Sport no Aufgabenfeld. | Leaves Sport out of A5. |
 | O5 | § 48 Abs. 1 S. 6 says "Fremdsprache", not "fortgeführte Fremdsprache". | Accepts a late-start language when Mathematik is replaced. |
 

@@ -79,12 +79,6 @@ export function chooseLeistungsfach(data: StudentData | null, id: string): Stude
   return next
 }
 
-export function toggleExemption(plan: Plan, term: number) {
-  const exempt = (plan.sportExempt ??= [false, false, false, false])
-  exempt[term] = !exempt[term]
-  if (!exempt.some(Boolean)) delete plan.sportExempt
-}
-
 /** An exam that is not possible any more would have no switch to turn it off. */
 function tidyExams(plan: Plan) {
   plan.exams = plan.exams.flatMap((e) => {

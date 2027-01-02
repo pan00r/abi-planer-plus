@@ -3,7 +3,7 @@ import { isPassed, project, SUBJECTS, TERMS, validateCourses, validatePlan, type
 import { parse, serialize } from './backup'
 import { demo } from './demo'
 import { derive } from './model'
-import { addCourse, changeLeistungsfach, chooseLeistungsfach, isLocked, newStudent, removeCourse, toggleExemption, toggleTerm } from './plan'
+import { addCourse, changeLeistungsfach, chooseLeistungsfach, isLocked, newStudent, removeCourse, toggleTerm } from './plan'
 
 /** What a student taps in the first-time setup. */
 function setUp(): StudentData {
@@ -131,11 +131,9 @@ describe('changing subjects', () => {
   })
   it('leaves exempted Sport half-years empty', () => {
     const d = setUp()
-    for (const t of TERMS) toggleExemption(d.plan, t)
+    d.plan.sportExempt = [true, true, true, true]
     expect(validatePlan(d.plan)).toEqual([])
     expect(derive(d).otherRows.find((r) => r.id === 'sport')!.cells).toEqual([null, null, null, null, null])
-    for (const t of TERMS) toggleExemption(d.plan, t)
-    expect(d.plan.sportExempt).toBeUndefined()
   })
 })
 

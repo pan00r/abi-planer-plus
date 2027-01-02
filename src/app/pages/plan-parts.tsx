@@ -3,7 +3,7 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { subject, SUBJECTS, TERM_NAMES, TERMS, type Course, type ExamForm, type Group, type Plan, type Subject } from '@/rules'
 import { EXAM_FORM } from '../model'
 import { Leader, More } from '../parts'
-import { addCourse, CORE, examFormsOf, isComplete, isLocked, removeCourse, toggleExemption, toggleTerm } from '../plan'
+import { addCourse, CORE, examFormsOf, isComplete, isLocked, removeCourse, toggleTerm } from '../plan'
 
 /** Shared by the first-time setup and the Fächer page. */
 export interface PlanProps { plan: Plan; change: (f: (plan: Plan) => void) => void }
@@ -55,11 +55,6 @@ export function CoursePicker({ plan, change }: PlanProps) {
       <p className="hint">Tipp auf ein Halbjahr, in dem du das Fach nicht hast.</p>
       {chosen.map((c) => <Terms key={c.subject} name={subject(c.subject).name} on={c.terms} locked={c.subject === plan.leistungsfach} toggle={(t) => change((p) => toggleTerm(p, c.subject, t))} />)}
     </section>}
-
-    {plan.leistungsfach !== 'sport' && <More label="Vom Sport befreit?">
-      <p className="hint">Wähl die Halbjahre mit Befreiung. Ob du dafür ein anderes Fach brauchst, sagt dir deine Schule.</p>
-      <Terms name="Befreit in" on={plan.sportExempt ?? [false, false, false, false]} toggle={(t) => change((p) => toggleExemption(p, t))} />
-    </More>}
   </>
 }
 
