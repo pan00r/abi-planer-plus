@@ -16,6 +16,10 @@ npx vitest run -t "best 40"      # tests whose name matches
 
 There is no linter.
 
+The dev server always runs on http://localhost:5280 and `npm run preview` on 5281 (`strictPort`). Tutor Dashboard uses 5173 and 4747, so never use those here.
+
+`src/app/dev/Toolbar.tsx` exists only in development, behind `import.meta.env.DEV` in `main.tsx`. It mounts Agentation, which sends notes on the page to the `agentation` MCP server on port 4748. Without the MCP tools, start it with `npx -y agentation-mcp server --port 4748` and read `http://localhost:4748/pending`. All projects share one notes store (`~/.agentation`), so act only on notes whose `url` starts with `http://localhost:5280`.
+
 ## Rules come from the GSO
 
 - `RULES.md` is the specification: every rule has an ID (`H1`, `E9`, `Z4`, …) and a source. The GSO wins over it. Never invent a rule; mark unclear points as OPEN (`O1`, …) with the assumption used.
