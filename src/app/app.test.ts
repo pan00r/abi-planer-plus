@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { isPassed, project, SUBJECTS, TERMS, validateCourses, validatePlan, type StudentData } from '@/rules'
+import { isPassed, project, SUBJECTS, validateCourses, validatePlan, type StudentData } from '@/rules'
 import { parse, serialize } from './backup'
 import { demo } from './demo'
 import { derive } from './model'
-import { addCourse, changeLeistungsfach, chooseLeistungsfach, isLocked, newStudent, removeCourse, toggleTerm } from './plan'
+import { addCourse, changeLeistungsfach, chooseLeistungsfach, isLocked, missesExamSubject, newStudent, removeCourse, toggleTerm } from './plan'
 
 /** What a student taps in the first-time setup. */
 function setUp(): StudentData {
@@ -128,6 +128,23 @@ describe('changing subjects', () => {
     plan.courses.push({ subject: 'religion-ev', terms: [true, true, true, true] })
     expect(isLocked(plan, 'religion-ev')).toBe(false)
     expect(isLocked(plan, 'ethik')).toBe(true)
+  })
+  it('says that an Abiturfach needs all four half-years only if a subject is missing for that reason', () => {
+    const { plan } = setUp()
+    expect(missesExamSubject(plan)).toBe(true) // Geographie ends after grade 12
+    removeCourse(plan, 'geographie')
+    expect(missesExamSubject(plan)).toBe(false)
+    toggleTerm(plan, 'kunst', 3)
+    expect(missesExamSubject(plan)).toBe(true)
+    toggleTerm(plan, 'kunst', 3)
+    expect(missesExamSubject(plan)).toBe(false)
+  })
+  it.each(['sport', 'vk-deutsch', 'vk-mathematik', 'psychologie', 'astrophysik'])('never misses %s as an Abiturfach', (id) => {
+    const { plan } = setUp()
+    removeCourse(plan, 'geographie')
+    addCourse(plan, id)
+    plan.courses.find((c) => c.subject === id)!.terms = [true, true, false, false]
+    expect(missesExamSubject(plan)).toBe(false)
   })
   it('leaves exempted Sport half-years empty', () => {
     const d = setUp()

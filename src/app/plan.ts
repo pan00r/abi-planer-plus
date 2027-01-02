@@ -7,8 +7,10 @@ const GRADE_12: Terms = [true, true, false, false]
 /** Compulsory for everyone (B1), so there is nothing to choose. */
 export const CORE = ['deutsch', 'mathematik', 'geschichte', 'sport']
 
-export const isComplete = (c: Course) => c.terms.every(Boolean)
+const isComplete = (c: Course) => c.terms.every(Boolean)
 export const examFormsOf = (c: Course, leistungsfach: string) => (isComplete(c) ? allowedForms(c.subject, leistungsfach) : [])
+/** A taken subject could be an Abiturfach if it were taken in all four half-years (P6). */
+export const missesExamSubject = ({ courses, leistungsfach }: Plan) => courses.some((c) => !isComplete(c) && allowedForms(c.subject, leistungsfach).length > 0)
 
 /**
  * Groups of which a student takes one subject. For Geographie/WR this is a limit of the picker, not a GSO rule: § 19 Abs. 1 S. 6 GSO

@@ -189,7 +189,7 @@ section h2 small { font-size: 16px; font-weight: 400; color: var(--muted-foregro
 
 /* Fächer */
 .choice { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; min-height: 56px; }
-.choice > span:last-child { color: var(--muted-foreground); font-size: 16px; }
+.title + section > .choice:first-child { margin-top: 10px; }
 .choice .modes { width: 336px; }
 .choice .modes button:disabled { opacity: 0.4; }
 .docked { position: sticky; bottom: 0; z-index: 2; margin: 18px -28px 0; padding: 0 28px max(16px, env(safe-area-inset-bottom)); background: var(--card); border-top: 3px double var(--foreground); transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out); @starting-style { opacity: 0; transform: translateY(16px); } }

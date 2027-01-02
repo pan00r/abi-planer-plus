@@ -3,7 +3,7 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { subject, SUBJECTS, TERM_NAMES, TERMS, type Course, type ExamForm, type Group, type Plan, type Subject } from '@/rules'
 import { EXAM_FORM } from '../model'
 import { Leader, More } from '../parts'
-import { addCourse, CORE, examFormsOf, isComplete, isLocked, removeCourse, toggleTerm } from '../plan'
+import { addCourse, CORE, examFormsOf, isLocked, missesExamSubject, removeCourse, toggleTerm } from '../plan'
 
 /** Shared by the first-time setup and the Fächer page. */
 export interface PlanProps { plan: Plan; change: (f: (plan: Plan) => void) => void }
@@ -74,21 +74,15 @@ export const examCount = ({ exams }: Plan) => {
 
 export function ExamPicker({ plan, change }: PlanProps) {
   const possible = plan.courses.filter((c) => examFormsOf(c, plan.leistungsfach).length > 0)
-  const others = plan.courses.filter((c) => !possible.includes(c))
-  return <>
-    <section>
-      <h2>Als Abiturfach möglich</h2>
+  return (
+    <section role="group" aria-label="Abiturfächer">
       {possible.map((c) => <ExamChoice key={c.subject} plan={plan} change={change} course={c} />)}
+      {missesExamSubject(plan) && <p className="foot">Fehlt ein Fach? Es muss in allen vier Halbjahren belegt sein.</p>}
     </section>
-    {others.length > 0 && <section>
-      <h2>Nicht als Abiturfach möglich</h2>
-      {others.map((c) => <div key={c.subject} className="choice"><Leader name={subject(c.subject).name} /><span>{whyNot(c)}</span></div>)}
-    </section>}
-  </>
+  )
 }
 
 const NONE = 'none'
-const whyNot = (c: Course) => (c.subject === 'sport' ? 'nur als Leistungsfach' : isComplete(c) ? 'kein Abiturfach' : 'nicht in allen Halbjahren belegt')
 
 function ExamChoice({ plan, change, course }: PlanProps & { course: Course }) {
   const id = course.subject
