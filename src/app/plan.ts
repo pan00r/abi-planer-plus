@@ -63,6 +63,8 @@ export function toggleTerm(plan: Plan, id: string, term: number) {
 
 export function changeLeistungsfach(plan: Plan, id: string) {
   const old = plan.leistungsfach
+  // Adding it again would remove the alternatives that an older plan may contain.
+  if (id === old) return
   // Moved first: adding the new subject may remove the old one and its exam.
   const exams = plan.exams.some((e) => e.subject === id) ? plan.exams : plan.exams.map((e) => (e.subject === old ? { ...e, subject: id } : e))
   plan.leistungsfach = id

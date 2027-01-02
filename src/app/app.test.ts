@@ -116,6 +116,13 @@ describe('changing subjects', () => {
     expect(plan.exams).toContainEqual({ subject: to, form: 'written' })
     expect(validatePlan(plan)).toEqual([])
   })
+  it('changes nothing when the Leistungsfach is chosen again', () => {
+    const { plan } = newStudent('geographie')
+    plan.courses.push({ subject: 'wr', terms: [true, true, true, true] })
+    const before = structuredClone(plan)
+    changeLeistungsfach(plan, 'geographie')
+    expect(plan).toEqual(before)
+  })
   it('locks the alternatives to the Leistungsfach', () => {
     const locked = (id: string) => SUBJECTS.filter((s) => isLocked(newStudent(id).plan, s.id)).map((s) => s.id)
     expect(locked('ethik')).toEqual(['religion-ev', 'religion-kath', 'religion-andere', 'ethik'])

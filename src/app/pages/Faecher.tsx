@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
+import { flushSync } from 'react-dom'
 import type { Plan } from '@/rules'
 import type { Model, PlanSection } from '../model'
 import { More, Notice } from '../parts'
@@ -8,9 +9,14 @@ import { CoursePicker, examCount, ExamPicker, LeistungsfachPicker } from './plan
 /** `section` is set when a warning led here. It is open and has the focus from the first paint. */
 export function Faecher({ m, section }: { m: Model; section?: PlanSection }) {
   const { plan } = m.data
-  const change = (f: (plan: Plan) => void) => m.update((d) => f(d.plan))
   const exams = useRef<HTMLHeadingElement>(null)
   const courses = useRef<HTMLElement>(null)
+  // A change can add or remove a row in the list of Abiturfächer. What is tapped below it stays under the finger.
+  const change = (f: (plan: Plan) => void) => {
+    const before = courses.current!.getBoundingClientRect().top
+    flushSync(() => m.update((d) => f(d.plan)))
+    window.scrollBy(0, courses.current!.getBoundingClientRect().top - before)
+  }
   useLayoutEffect(() => {
     if (section === 'exams') exams.current!.focus({ preventScroll: true })
     if (section !== 'courses') return

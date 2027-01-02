@@ -43,7 +43,7 @@ Abi-Planer Plus projects the Abiturnote from the grades so far, shows which 40 h
 - Noten: enter grades, see the Abiturnote so far and all conditions for admission and passing.
 - Einbringung: the 40 results that count, grouped by rule, and those that do not.
 - Ziel: points needed for a target grade, and how realistic it is against the average so far. That estimate comes from this app, not from the GSO.
-- Fächer: choose the five Abiturfächer and their exam form, change subjects, half-years, Leistungsfach and Sport exemption.
+- Fächer: choose the five Abiturfächer and their exam form, change subjects, half-years and Leistungsfach.
 - "Wie wird das berechnet?" shows steps, formula and rules.
 - Light and dark mode.
 
