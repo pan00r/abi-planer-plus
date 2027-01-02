@@ -3,7 +3,7 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { subject, SUBJECTS, TERM_NAMES, TERMS, type Course, type ExamForm, type Group, type Plan, type Subject } from '@/rules'
 import { EXAM_FORM } from '../model'
 import { Leader, More } from '../parts'
-import { addCourse, CORE, examFormsOf, isComplete, removeCourse, toggleExemption, toggleTerm } from '../plan'
+import { addCourse, CORE, examFormsOf, isComplete, isLocked, removeCourse, toggleExemption, toggleTerm } from '../plan'
 
 /** Shared by the first-time setup and the Fächer page. */
 export interface PlanProps { plan: Plan; change: (f: (plan: Plan) => void) => void }
@@ -37,7 +37,7 @@ export function LeistungsfachPicker({ value, choose }: { value?: string; choose:
 export function CoursePicker({ plan, change }: PlanProps) {
   const has = (id: string) => plan.courses.some((c) => c.subject === id)
   const chips = (subjects: Subject[]) => subjects.map((s) => (
-    <Chip key={s.id} on={has(s.id)} disabled={s.id === plan.leistungsfach} onClick={() => change((p) => (has(s.id) ? removeCourse(p, s.id) : addCourse(p, s.id)))}>{s.name}</Chip>
+    <Chip key={s.id} on={has(s.id)} disabled={isLocked(plan, s.id)} onClick={() => change((p) => (has(s.id) ? removeCourse(p, s.id) : addCourse(p, s.id)))}>{s.name}</Chip>
   ))
   const special = SUBJECTS.filter((s) => ALTERNATIVES.includes(s.id) || ['fsSpaet', 'infSpaet', 'profil'].includes(s.group))
   const chosen = plan.courses.filter((c) => !CORE.includes(c.subject))

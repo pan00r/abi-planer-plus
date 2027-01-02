@@ -1,4 +1,4 @@
-import { allowedForms, subject, type Course, type Plan, type StudentData } from '@/rules'
+import { allowedForms, subject, type Course, type Group, type Plan, type StudentData } from '@/rules'
 
 type Terms = Course['terms']
 const ALL: Terms = [true, true, true, true]
@@ -9,6 +9,14 @@ export const CORE = ['deutsch', 'mathematik', 'geschichte', 'sport']
 
 export const isComplete = (c: Course) => c.terms.every(Boolean)
 export const examFormsOf = (c: Course, leistungsfach: string) => (isComplete(c) ? allowedForms(c.subject, leistungsfach) : [])
+
+/** Groups of which a student takes one subject. */
+const EITHER_OR: Group[] = ['religion']
+const areAlternatives = (a: string, b: string) => a !== b && subject(a).group === subject(b).group && EITHER_OR.includes(subject(a).group)
+
+/** The Leistungsfach stays, so nothing that would replace it can be chosen. A subject already taken can always be deselected. */
+export const isLocked = ({ leistungsfach, courses }: Plan, id: string) =>
+  id === leistungsfach || (areAlternatives(id, leistungsfach) && !courses.some((c) => c.subject === id))
 
 /** A new student. The Leistungsfach is the one thing that has to be known first. */
 export function newStudent(leistungsfach: string): StudentData {
@@ -26,7 +34,7 @@ export function newStudent(leistungsfach: string): StudentData {
 
 export function addCourse(plan: Plan, id: string) {
   const { group } = subject(id)
-  if (group === 'religion') for (const c of plan.courses.filter((x) => subject(x.subject).group === 'religion')) removeCourse(plan, c.subject)
+  for (const c of plan.courses.filter((x) => areAlternatives(x.subject, id))) removeCourse(plan, c.subject)
   if (plan.courses.some((c) => c.subject === id)) return
   const social = plan.courses.some((c) => ['pug', 'geoWr'].includes(subject(c.subject).group) && isComplete(c))
   // Usual lengths. One of PuG and Geographie/WR continues in grade 13 (B4).
@@ -50,11 +58,13 @@ export function toggleTerm(plan: Plan, id: string, term: number) {
 
 export function changeLeistungsfach(plan: Plan, id: string) {
   const old = plan.leistungsfach
+  // Moved first: adding the new subject may remove the old one and its exam.
+  const exams = plan.exams.some((e) => e.subject === id) ? plan.exams : plan.exams.map((e) => (e.subject === old ? { ...e, subject: id } : e))
   plan.leistungsfach = id
   addCourse(plan, id)
   plan.courses.find((c) => c.subject === id)!.terms = [...ALL]
   if (id === 'sport') delete plan.sportExempt
-  if (!plan.exams.some((e) => e.subject === id)) plan.exams = plan.exams.map((e) => (e.subject === old ? { ...e, subject: id } : e))
+  plan.exams = exams
   tidyExams(plan)
 }
 

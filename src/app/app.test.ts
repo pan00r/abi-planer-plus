@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { isPassed, project, TERMS, validateCourses, validatePlan, type StudentData } from '@/rules'
+import { isPassed, project, SUBJECTS, TERMS, validateCourses, validatePlan, type StudentData } from '@/rules'
 import { parse, serialize } from './backup'
 import { demo } from './demo'
 import { derive } from './model'
-import { addCourse, changeLeistungsfach, chooseLeistungsfach, newStudent, removeCourse, toggleExemption, toggleTerm } from './plan'
+import { addCourse, changeLeistungsfach, chooseLeistungsfach, isLocked, newStudent, removeCourse, toggleExemption, toggleTerm } from './plan'
 
 /** What a student taps in the first-time setup. */
 function setUp(): StudentData {
@@ -60,6 +60,25 @@ describe('changing subjects', () => {
     const { plan } = setUp()
     changeLeistungsfach(plan, 'physik')
     expect(plan.exams.map((e) => e.subject)).toEqual(['deutsch', 'mathematik', 'physik', 'biologie', 'pug'])
+  })
+  it.each([['ethik', 'religion-kath']])('replaces %s by %s as Leistungsfach and keeps the exam', (from, to) => {
+    const { plan } = setUp()
+    changeLeistungsfach(plan, from)
+    changeLeistungsfach(plan, to)
+    expect(plan.courses.map((c) => c.subject)).not.toContain(from)
+    expect(plan.exams).toContainEqual({ subject: to, form: 'written' })
+    expect(validatePlan(plan)).toEqual([])
+  })
+  it('locks the alternatives to the Leistungsfach', () => {
+    const locked = (id: string) => SUBJECTS.filter((s) => isLocked(newStudent(id).plan, s.id)).map((s) => s.id)
+    expect(locked('ethik')).toEqual(['religion-ev', 'religion-kath', 'religion-andere', 'ethik'])
+    expect(locked('englisch')).toEqual(['englisch'])
+  })
+  it('locks a subject that is taken only if it is the Leistungsfach', () => {
+    const { plan } = newStudent('ethik')
+    plan.courses.push({ subject: 'religion-ev', terms: [true, true, true, true] })
+    expect(isLocked(plan, 'religion-ev')).toBe(false)
+    expect(isLocked(plan, 'ethik')).toBe(true)
   })
   it('leaves exempted Sport half-years empty', () => {
     const d = setUp()
